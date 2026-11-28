@@ -4,6 +4,7 @@
  */
 import type { CSSProperties } from "react";
 import { copy } from "@/features/funnel/data/light";
+import { ToolMarquee } from "@/features/home/tool-marquee/ToolMarquee";
 import { INTERIM_BOOKING_URL } from "@/features/pricing/entities/rates";
 import { greetingSnippet, type SubId } from "../boot";
 import { segmentOptions } from "../options";
@@ -59,6 +60,8 @@ export function Landing({ state, act, env }: ScreenProps) {
           ))}
         </div>
         <p className="f-about">{copy("g.about")}</p>
+        {/* Inside .f-s1, so the strip rises with S1 and never shows under S0's intro greeting. */}
+        <ToolMarquee />
       </div>
       <noscript>
         <p className="f-small">

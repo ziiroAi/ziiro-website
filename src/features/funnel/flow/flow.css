@@ -2,6 +2,10 @@
    Motion is transform and opacity only, so nothing shifts (CLS 0.02 at most, §13.10). It runs only under
    html[data-funnel], which the boot script sets, so "/" without JavaScript gets the still, settled S1. */
 
+/* S1's tool logo strip (Landing.tsx mounts ToolMarquee). Here, so the entry stylesheet carries it and the prerendered
+   strip is styled at first paint. */
+@import "../../home/tool-marquee/tool-marquee.css";
+
 .f-root {
   position: relative;
   display: flex;

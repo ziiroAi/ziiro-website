@@ -1,0 +1,76 @@
+/* The Home page's tool logo strip (ToolMarquee.tsx). Colours are the funnel's tokens (tokens.css).
+   The track holds the set twice and each set ends in one gap, so sliding the track by -50 % moves it by
+   exactly one set and the loop has no seam. The duration grows with the tool count (--tm-count, set
+   inline), so the speed stays calm however long the list gets. */
+/* Cadence follows carousel/reference.md 7.2: 3.2 s per logo on a phone, 4 s from 600 px. With the 16 logos as cropped
+   in T5 (sets of about 2088 and 2457 px) that is about 41 and 38 px/s, inside its 32-42 px/s target. */
+.tm {
+  --tm-logo-h: 1.5rem;
+  --tm-gap: 2.5rem;
+  --tm-per-logo: 3.2s;
+  --tm-fade: 15%;
+  position: relative;
+  margin-top: 2.5rem;
+}
+/* Under 1200 px S0's spine band runs behind the strip. A soft plate of the page colour keeps the logos off it,
+   the same plate flow.css gives g.about: a z-index -1 layer over the spine and under the logos. */
+@media (max-width: 1199px) {
+  .tm::before {
+    content: ""; position: absolute; z-index: -1; inset: -0.5rem -0.75rem;
+    border-radius: 1rem; background: var(--funnel-bg); filter: blur(8px); pointer-events: none;
+  }
+}
+.tm-heading { font-size: 0.75rem; font-weight: 600; color: var(--funnel-muted); }
+/* The row is --tm-logo-h tall. A scaled logo (tools.ts scale, at most 1.4) may stand 0.2 of it above and below: this
+   padding keeps that inside the clip, and the margins take it back, so the row sits exactly where it did. */
+.tm-view {
+  --tm-room: calc(var(--tm-logo-h) * 0.2);
+  margin-top: calc(0.875rem - var(--tm-room));
+  margin-bottom: calc(-1 * var(--tm-room));
+  padding-block: var(--tm-room);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 var(--tm-fade), #000 calc(100% - var(--tm-fade)), transparent);
+}
+.tm-track {
+  display: flex;
+  width: max-content;
+  animation: tm-slide calc(var(--tm-count, 12) * var(--tm-per-logo)) linear infinite;
+  /* S0's intro offset (flow.css --f-t, minus the time since first paint): when createRoot rebuilds the prerendered
+     strip, the new track carries on where the old one was instead of jumping back to the start. */
+  animation-delay: var(--f-t, 0ms);
+}
+.tm-view:hover .tm-track { animation-play-state: paused; }
+.tm-set { display: flex; flex: none; align-items: center; gap: var(--tm-gap); padding-right: var(--tm-gap); }
+/* Uniform height, natural width (the img's width/height give the ratio before load). A mark that reads small is scaled
+   by --tm-scale; the equal negative margins take its extra height back, so it grows about the shared centre line and
+   the row stays --tm-logo-h. One ink near --funnel-muted (manager.md decision, reference.md 7.3): black at 0.6 on
+   light is about #646463, white at 0.65 on dark about #A8A9AC. It needs one-colour marks: brightness(0) fills any
+   white detail in solid. */
+.tm-logo {
+  display: block; width: auto; max-width: none;
+  height: calc(var(--tm-logo-h) * var(--tm-scale, 1));
+  margin-block: calc(var(--tm-logo-h) * (1 - var(--tm-scale, 1)) / 2);
+  filter: brightness(0); opacity: 0.6;
+}
+[data-theme="dark"] .tm-logo { filter: brightness(0) invert(1); opacity: 0.65; }
+/* tone "gray" (tools.ts): a brand with no official one-colour mark (Salesforce) keeps its own white detail in
+   grayscale, which the single ink would fill in solid. Full opacity sits it nearest the ink logos: its grey (#838383)
+   is already lighter than the light ink (#646463) and dimmer than the dark one (#A8A9AC), and any less only fades it. */
+.tm-logo.is-gray,
+[data-theme="dark"] .tm-logo.is-gray { filter: grayscale(1); opacity: 1; }
+
+@keyframes tm-slide { to { transform: translateX(-50%); } }
+
+@media (min-width: 600px) {
+  .tm { --tm-logo-h: 1.75rem; --tm-gap: 3rem; --tm-per-logo: 4s; }
+}
+
+/* Still: one set, wrapped and centred, nothing faded at the edges. Smaller and tighter than the moving row, so the
+   whole set takes few rows and S0's footer note stays on the first screen (worker-4's advisory). */
+@media (prefers-reduced-motion: reduce) {
+  .tm { --tm-logo-h: 1.25rem; --tm-gap: 1.5rem; }
+  .tm-view { mask-image: none; }
+  .tm-track { width: auto; animation: none; }
+  .tm-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 1rem; padding-right: 0; }
+  .tm-set[aria-hidden] { display: none; }
+}
