@@ -4,6 +4,7 @@ import BrandFilm from "@/features/home/sections/BrandFilm";
 import SystemDirectory from "@/features/home/directory/SystemDirectory";
 import FinalCta from "@/features/home/sections/FinalCta";
 import DotArtSection from "@/features/home/sections/DotArtSection";
+import { ToolMarquee } from "@/features/home/tool-marquee/ToolMarquee";
 import ScrollScene, { SectionSeam } from "@/shared/motion/ScrollScene";
 
 /**
@@ -71,7 +72,18 @@ export default function Home() {
       <div className="relative z-10">
         <Hero />
 
-        {/* The film, straight after the hero and its scroll cue. `hold` so it
+        {/* The tools we build with, in the band between the hero's
+            departments strip and the film, in the film's column. The same
+            short rise as the directory, because it too is a drawn object
+            rather than copy. Not `hold`: nothing in it is worked with, so it
+            recedes as the film arrives. No seam on either side, because the
+            hero's strip already closes the hero and the film opens on its own
+            hairline. */}
+        <ScrollScene rise={20}>
+          <ToolMarquee />
+        </ScrollScene>
+
+        {/* The film, after the hero and the tool strip. `hold` so it
             arrives on the house curve but never dims: a video that fades out
             while the reader is watching it is the same hostility FinalCta
             avoids for the same reason. */}

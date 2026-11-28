@@ -1,0 +1,75 @@
+/* The Home page's tool logo strip (ToolMarquee.tsx), in the band between the hero's departments strip and THE FILM.
+   ToolMarquee inlines this file, so the prerendered page carries it. Colours are main's tokens (index.css).
+   The track holds the set twice and each set ends in one gap, so sliding the track by -50 % moves it by
+   exactly one set and the loop has no seam. The duration grows with the tool count (--tm-count, set
+   inline), so the speed stays calm however long the list gets. */
+/* Cadence: carousel/reference.md 7.2 targets 32-42 px/s. With the 25 logos (sets of about 3500 px on a phone and
+   4117 px from 600 px) 3.4 s and 4 s per logo both come to about 41 px/s. */
+.tm {
+  --tm-logo-h: 1.5rem;
+  --tm-gap: 2.5rem;
+  --tm-per-logo: 3.4s;
+  --tm-fade: 15%;
+  /* Room above only. The room below is THE FILM's own (BrandFilm's py-24 on a phone, its centring in a full screen
+     from md), so the strip adds none there. Phone: 4rem + the stacked hero strip's 32px bottom padding = 96px, level
+     with the film's 96px. From md: 2.5rem + the fitted hero's ~51px under its strip, level with the film's ~92px
+     centring margin at 1440x900. */
+  padding-top: 4rem;
+}
+/* THE FILM's width cap (BrandFilm.tsx FILM_MAX_VH): its column is never wider than 74svh of 16:9, so the strip's
+   edges stay on the film's at every screen shape. */
+.tm-col { max-width: calc(74svh * 16 / 9); }
+/* The row is --tm-logo-h tall. A scaled logo (tools.ts scale, at most 1.4) may stand 0.2 of it above and below: this
+   padding keeps that inside the clip. The top margin takes the upper room back, so the row sits 1rem under the
+   heading, the gap between THE FILM's label and its frame (mb-4). The lower room stays in flow: THE FILM's section
+   comes next and paints over anything of ours it overlaps, which would take the pointer off the strip's hover. */
+.tm-view {
+  --tm-room: calc(var(--tm-logo-h) * 0.2);
+  margin-top: calc(1rem - var(--tm-room));
+  padding-block: var(--tm-room);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 var(--tm-fade), #000 calc(100% - var(--tm-fade)), transparent);
+}
+.tm-track {
+  display: flex;
+  width: max-content;
+  animation: tm-slide calc(var(--tm-count, 12) * var(--tm-per-logo)) linear infinite;
+}
+.tm-view:hover .tm-track { animation-play-state: paused; }
+.tm-set { display: flex; flex: none; align-items: center; gap: var(--tm-gap); padding-right: var(--tm-gap); }
+/* Uniform height, natural width (the img's width/height give the ratio before load). A mark that reads small is scaled
+   by --tm-scale; the equal negative margins take its extra height back, so it grows about the shared centre line and
+   the row stays --tm-logo-h. One ink (manager.md decision, reference.md 7.3): black at 0.58 on the white page is
+   #6B6B6B, main's --text-secondary, the heading's grey. It needs one-colour marks: brightness(0) fills any white
+   detail in solid. There is no inverted ink because main has no dark theme: index.css gives :root and .dark one
+   white palette, and next-themes keeps .dark on <html> for good, so a .dark rule here would paint every logo white
+   on white. */
+.tm-logo {
+  display: block; width: auto; max-width: none;
+  height: calc(var(--tm-logo-h) * var(--tm-scale, 1));
+  margin-block: calc(var(--tm-logo-h) * (1 - var(--tm-scale, 1)) / 2);
+  filter: brightness(0); opacity: 0.58;
+}
+/* tone "gray" (tools.ts): a brand with no official one-colour mark (Salesforce) keeps its own white detail in
+   grayscale, which the single ink would fill in solid. Full opacity sits it nearest the ink logos: its grey (#838383)
+   is already a little lighter than the ink (#6B6B6B), and any less only fades it. */
+.tm-logo.is-gray { filter: grayscale(1); opacity: 1; }
+
+@keyframes tm-slide { to { transform: translateX(-50%); } }
+
+@media (min-width: 600px) {
+  .tm { --tm-logo-h: 1.75rem; --tm-gap: 3rem; --tm-per-logo: 4s; }
+}
+@media (min-width: 768px) {
+  .tm { padding-top: 2.5rem; }
+}
+
+/* Still: one set, wrapped and centred, nothing faded at the edges. Smaller and tighter than the moving row, so the
+   whole set takes few rows. */
+@media (prefers-reduced-motion: reduce) {
+  .tm { --tm-logo-h: 1.25rem; --tm-gap: 1.5rem; }
+  .tm-view { mask-image: none; }
+  .tm-track { width: auto; animation: none; }
+  .tm-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 1rem; padding-right: 0; }
+  .tm-set[aria-hidden] { display: none; }
+}
