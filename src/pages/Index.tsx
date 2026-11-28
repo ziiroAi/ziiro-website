@@ -73,12 +73,13 @@ export default function Home() {
         <Hero />
 
         {/* The tools we build with, in the band between the hero's
-            departments strip and the film, in the film's column. The same
-            short rise as the directory, because it too is a drawn object
-            rather than copy. Not `hold`: nothing in it is worked with, so it
-            recedes as the film arrives. No seam on either side, because the
-            hero's strip already closes the hero and the film opens on its own
-            hairline. */}
+            departments strip and the film, edge to edge of the viewport: this
+            wrapper and the two above it carry no max-width or padding, so the
+            strip is as wide as the page. The same short rise as the directory,
+            because it too is a drawn object rather than copy. Not `hold`:
+            nothing in it is worked with, so it recedes as the film arrives. No
+            seam on either side, because the hero's strip already closes the
+            hero and the film opens on its own hairline. */}
         <ScrollScene rise={20}>
           <ToolMarquee />
         </ScrollScene>

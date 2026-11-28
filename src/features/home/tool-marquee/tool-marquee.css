@@ -1,31 +1,39 @@
-/* The Home page's tool logo strip (ToolMarquee.tsx), in the band between the hero's departments strip and THE FILM.
-   ToolMarquee inlines this file, so the prerendered page carries it. Colours are main's tokens (index.css).
-   The track holds the set twice and each set ends in one gap, so sliding the track by -50 % moves it by
-   exactly one set and the loop has no seam. The duration grows with the tool count (--tm-count, set
-   inline), so the speed stays calm however long the list gets. */
-/* Cadence: carousel/reference.md 7.2 targets 32-42 px/s. With the 25 logos (sets of about 3500 px on a phone and
-   4117 px from 600 px) 3.4 s and 4 s per logo both come to about 41 px/s. */
+/* The Home page's tool logo strip (ToolMarquee.tsx): full-bleed, edge to edge of the viewport, in the band between the
+   hero's departments strip and THE FILM. ToolMarquee inlines this file, so the prerendered page carries it. Colours
+   are main's tokens (index.css). The track holds the set twice and each set ends in one gap, so sliding the track by
+   -50 % moves it by exactly one set and the loop has no seam. One set (about 3500 px on a phone, 4117 px from 600 px)
+   is wider than the viewport, so the copy covers the screen while the first set leaves. The duration grows with the
+   tool count (--tm-count, set inline), so the speed stays calm however long the list gets. */
+/* Cadence: carousel/reference.md 7.2 targets 32-42 px/s. With the 25 logos 3.4 s and 4 s per logo both come to
+   about 41 px/s. */
 .tm {
   --tm-logo-h: 1.5rem;
   --tm-gap: 2.5rem;
   --tm-per-logo: 3.4s;
-  --tm-fade: 15%;
-  /* Room above only. The room below is THE FILM's own (BrandFilm's py-24 on a phone, its centring in a full screen
-     from md), so the strip adds none there. Phone: 4rem + the stacked hero strip's 32px bottom padding = 96px, level
-     with the film's 96px. From md: 2.5rem + the fitted hero's ~51px under its strip, level with the film's ~92px
-     centring margin at 1440x900. */
-  padding-top: 4rem;
+  /* Logos dissolve near the viewport's edges: 40px on a phone, 7vw on a desktop, never more than 128px. */
+  --tm-fade: clamp(2.5rem, 7vw, 8rem);
+  /* Centred in the gap from the hero's departments line down to THE FILM's hairline. Under that line the hero still
+     runs --tm-hero-pad; over its hairline THE FILM keeps --tm-film-pad of its own. The strip puts the difference
+     above itself, so the space over it equals the space under it at every screen size. Both pads restate the
+     neighbours' geometry (index.css .cb-strip, BrandFilm.tsx); re-derive them if either changes. */
+  --tm-hero-pad: 32px; /* the stacked hero: its strip's 32px bottom padding */
+  --tm-film-pad: 96px; /* BrandFilm's py-24 on a phone */
+  padding-top: max(0px, var(--tm-film-pad) - var(--tm-hero-pad));
 }
-/* THE FILM's width cap (BrandFilm.tsx FILM_MAX_VH): its column is never wider than 74svh of 16:9, so the strip's
-   edges stay on the film's at every screen shape. */
-.tm-col { max-width: calc(74svh * 16 / 9); }
-/* The row is --tm-logo-h tall. A scaled logo (tools.ts scale, at most 1.4) may stand 0.2 of it above and below: this
-   padding keeps that inside the clip. The top margin takes the upper room back, so the row sits 1rem under the
-   heading, the gap between THE FILM's label and its frame (mb-4). The lower room stays in flow: THE FILM's section
-   comes next and paints over anything of ours it overlaps, which would take the pointer off the strip's hover. */
+@media (min-width: 768px) {
+  /* From md BrandFilm centres its column in a full screen: half of what 100svh leaves after the label row (49.5px) and
+     a 16:9 frame no wider than min(page - 80px, 1320px, 74svh * 16 / 9). 100% is the page width here too. */
+  .tm { --tm-film-pad: max(0px, (100svh - 49.5px - min(100% - 80px, 1320px, 74svh * 16 / 9) * 9 / 16) / 2); }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  /* The fitted hero (index.css): 941u tall under the bar, its strip's text ending 871u + max(10px, 11.25u) down. */
+  .tm { --tm-hero-pad: calc(70 * var(--u) - max(10px, 11.25 * var(--u))); }
+}
+/* The row is --tm-logo-h tall. A scaled logo (tools.ts scale, at most 1.4) may stand 0.2 of it above and below: the
+   same room on both sides keeps that inside the clip and the row on the gap's centre line. The view is the page's
+   full width, nothing narrows it; the fade, not a margin, lets the logos go at the edges. */
 .tm-view {
   --tm-room: calc(var(--tm-logo-h) * 0.2);
-  margin-top: calc(1rem - var(--tm-room));
   padding-block: var(--tm-room);
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 var(--tm-fade), #000 calc(100% - var(--tm-fade)), transparent);
@@ -40,10 +48,9 @@
 /* Uniform height, natural width (the img's width/height give the ratio before load). A mark that reads small is scaled
    by --tm-scale; the equal negative margins take its extra height back, so it grows about the shared centre line and
    the row stays --tm-logo-h. One ink (manager.md decision, reference.md 7.3): black at 0.58 on the white page is
-   #6B6B6B, main's --text-secondary, the heading's grey. It needs one-colour marks: brightness(0) fills any white
-   detail in solid. There is no inverted ink because main has no dark theme: index.css gives :root and .dark one
-   white palette, and next-themes keeps .dark on <html> for good, so a .dark rule here would paint every logo white
-   on white. */
+   #6B6B6B, main's --text-secondary. It needs one-colour marks: brightness(0) fills any white detail in solid. There
+   is no inverted ink because main has no dark theme: index.css gives :root and .dark one white palette, and
+   next-themes keeps .dark on <html> for good, so a .dark rule here would paint every logo white on white. */
 .tm-logo {
   display: block; width: auto; max-width: none;
   height: calc(var(--tm-logo-h) * var(--tm-scale, 1));
@@ -60,16 +67,16 @@
 @media (min-width: 600px) {
   .tm { --tm-logo-h: 1.75rem; --tm-gap: 3rem; --tm-per-logo: 4s; }
 }
-@media (min-width: 768px) {
-  .tm { padding-top: 2.5rem; }
-}
 
-/* Still: one set, wrapped and centred, nothing faded at the edges. Smaller and tighter than the moving row, so the
-   whole set takes few rows. */
+/* Still: one set, wrapped and centred inside the page's gutters (24px, 40px from md, the hero strip's and the film's),
+   nothing faded at the edges. Smaller and tighter than the moving row, so the whole set takes few rows. */
 @media (prefers-reduced-motion: reduce) {
   .tm { --tm-logo-h: 1.25rem; --tm-gap: 1.5rem; }
   .tm-view { mask-image: none; }
   .tm-track { width: auto; animation: none; }
-  .tm-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 1rem; padding-right: 0; }
+  .tm-set { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 1rem; padding-inline: 1.5rem; }
   .tm-set[aria-hidden] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .tm-set { padding-inline: 2.5rem; }
 }
