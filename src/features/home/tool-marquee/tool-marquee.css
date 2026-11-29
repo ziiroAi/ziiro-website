@@ -12,13 +12,16 @@
   --tm-per-logo: 3.4s;
   /* Logos dissolve near the viewport's edges: 40px on a phone, 7vw on a desktop, never more than 128px. */
   --tm-fade: clamp(2.5rem, 7vw, 8rem);
-  /* Centred in the gap from the hero's departments line down to THE FILM's hairline. Under that line the hero still
-     runs --tm-hero-pad; over its hairline THE FILM keeps --tm-film-pad of its own. The strip puts the difference
-     above itself, so the space over it equals the space under it at every screen size. Both pads restate the
-     neighbours' geometry (index.css .cb-strip, BrandFilm.tsx); re-derive them if either changes. */
+  /* Headroom above and below the logo row for a scaled logo (tools.ts scale, at most 1.4 = 0.2 of the row each way). */
+  --tm-room: calc(var(--tm-logo-h) * 0.2);
+  /* Heading and strip together are centred in the gap from the hero's departments line down to THE FILM's hairline:
+     from the heading's top to the logo row's bottom. Under that line the hero still runs --tm-hero-pad; under the row
+     come the view's --tm-room and then THE FILM's own --tm-film-pad over its hairline. The section puts the difference
+     above the heading, so the space over the pair equals the space under it at every screen size. Both pads restate
+     the neighbours' geometry (index.css .cb-strip, BrandFilm.tsx); re-derive them if either changes. */
   --tm-hero-pad: 32px; /* the stacked hero: its strip's 32px bottom padding */
   --tm-film-pad: 96px; /* BrandFilm's py-24 on a phone */
-  padding-top: max(0px, var(--tm-film-pad) - var(--tm-hero-pad));
+  padding-top: max(0px, var(--tm-film-pad) + var(--tm-room) - var(--tm-hero-pad));
 }
 @media (min-width: 768px) {
   /* From md BrandFilm centres its column in a full screen: half of what 100svh leaves after the label row (49.5px) and
@@ -29,11 +32,15 @@
   /* The fitted hero (index.css): 941u tall under the bar, its strip's text ending 871u + max(10px, 11.25u) down. */
   .tm { --tm-hero-pad: calc(70 * var(--u) - max(10px, 11.25 * var(--u))); }
 }
-/* The row is --tm-logo-h tall. A scaled logo (tools.ts scale, at most 1.4) may stand 0.2 of it above and below: the
-   same room on both sides keeps that inside the clip and the row on the gap's centre line. The view is the page's
-   full width, nothing narrows it; the fade, not a margin, lets the logos go at the edges. */
+/* The heading's column is THE FILM's (BrandFilm.tsx: max-w-[1400px] px-6 md:px-10, then FILM_MAX_VH): never wider than
+   74svh of 16:9, so the heading starts exactly where THE FILM's label does at every screen shape. */
+.tm-col { max-width: calc(74svh * 16 / 9); }
+/* The row is --tm-logo-h tall; --tm-room above and below it keeps a scaled logo inside the clip. 1rem under the
+   heading, as THE FILM's frame sits 1rem under its label (mb-4): the top margin takes the upper room back into that
+   gap. The view is the page's full width, outside the heading's column; the fade, not a margin, lets the logos go at
+   the edges. */
 .tm-view {
-  --tm-room: calc(var(--tm-logo-h) * 0.2);
+  margin-top: calc(1rem - var(--tm-room));
   padding-block: var(--tm-room);
   overflow: hidden;
   mask-image: linear-gradient(to right, transparent, #000 var(--tm-fade), #000 calc(100% - var(--tm-fade)), transparent);
