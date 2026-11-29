@@ -1,11 +1,12 @@
 /**
  * The Home page's tool logo strip: a calm, endless row of the tools Ziiro builds with, edge to edge of the viewport in
- * the band between the hero's departments strip and THE FILM (pages/Index.tsx). The motion is CSS only
- * (tool-marquee.css): the track holds the set twice and slides left by exactly one set, so the seam never shows. The
- * second set is aria-hidden with empty alts, so a screen reader meets each tool once. No visible heading (the human's
- * call): the section's accessible name says what the logos are, and it names tools, never a partnership.
+ * the band between the hero's departments strip and THE FILM (pages/Index.tsx), under the heading "Tech stack we use".
+ * The motion is CSS only (tool-marquee.css): the track holds the set twice and slides left by exactly one set, so the
+ * seam never shows. The second set is aria-hidden with empty alts, so a screen reader meets each tool once. The
+ * section takes its accessible name from the visible heading (aria-labelledby), so the two can never disagree, and
+ * the heading names tools, never a partnership.
  */
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import TOOL_MARQUEE_CSS from "./tool-marquee.css?inline";
 import { TOOLS, type Tool } from "./tools";
 
@@ -14,14 +15,29 @@ interface ToolMarqueeProps {
 }
 
 export function ToolMarquee({ tools = TOOLS }: ToolMarqueeProps): JSX.Element | null {
+  const headingId = useId();
   if (tools.length === 0) return null;
   return (
     // --tm-count sets the loop's duration, so the speed stays the same however many tools there are.
-    <section className="tm" aria-label="Tools we build with" style={{ "--tm-count": tools.length } as CSSProperties}>
+    <section className="tm" aria-labelledby={headingId} style={{ "--tm-count": tools.length } as CSSProperties}>
       {/* The stylesheet travels with the strip. Home is a lazy chunk, and the prerendered page links only the entry
           stylesheet, so an imported one would leave the static strip unstyled, every logo at its full viewBox size,
           until the JS arrived. Inline it is in the HTML; EcosystemMap's PAUSE_CSS does the same. */}
       <style dangerouslySetInnerHTML={{ __html: TOOL_MARQUEE_CSS }} />
+      {/* The heading sits in THE FILM's column (BrandFilm.tsx), so it starts where THE FILM's label starts; the logos
+          below run full-bleed. h2, a section under the hero's h1 like SystemDirectory's. THE FILM label's look
+          (vsl-player.tsx Frame): a dot, then Space Mono, small, bold, uppercase, wide. */}
+      <div className="mx-auto w-full max-w-[1400px] px-6 md:px-10">
+        <div className="tm-col mx-auto w-full">
+          <h2
+            id={headingId}
+            className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--text-secondary)]"
+          >
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] opacity-70" />
+            Tech stack we use
+          </h2>
+        </div>
+      </div>
       <div className="tm-view">
         <div className="tm-track">
           <LogoSet tools={tools} />
