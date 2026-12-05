@@ -14,11 +14,13 @@ import {
   SUPPORT,
   TRUST,
 } from "./heroContent";
+import HERO_COPY_CSS from "./hero-copy.css?inline";
 
 /**
  * The homepage opener, "Core Brain". The right half, the frame and the strip
  * are built to the owner's reference picture (a 1536x1024 composition); the
- * left column is main's original argument, by the owner's request.
+ * left column is main's, carrying the owner's revenue-leak copy
+ * (heroContent.ts).
  *
  * On desktop the hero takes the picture's verticals: every size is a
  * reference pixel times one unit (`--u` in index.css), measured from the
@@ -121,42 +123,52 @@ export default function Hero() {
 
   return (
     <section ref={rootRef} className="cb-hero" aria-labelledby="hero-heading">
+      {/* The column's measure and the headline's size for this copy
+          (hero-copy.css). Inline, so the prerendered page sets the headline
+          at its final size from the first paint: Home is a lazy chunk, and
+          an imported sheet would arrive after it. Outside the column, whose
+          children the orbit measures. */}
+      <style dangerouslySetInnerHTML={{ __html: HERO_COPY_CSS }} />
       <div className="cb-comp">
         {/* ── Left: the argument ─────────────────────────────────────────────
-            main's column, class for class: the outlined eyebrow pill, the
-            two-tone Helvetica h1, the grey support, the two pills and the
-            Space Mono trust line. index.css only places the column (and, on
-            desktop, centres it in the band under the bar); every type size
-            and margin here is main's. */}
+            main's column: a mono descriptor, the two-tone Helvetica h1, the
+            grey support, the two pills and the Space Mono trust line.
+            index.css places the column (and, on desktop, centres it in the
+            band under the bar) and sets main's type; hero-copy.css gives the
+            column its width beside the brain and sizes the headline for this
+            copy. Margins are main's. */}
         <div className="cb-copy relative z-[2] flex flex-col items-start text-left">
-          {/* The eyebrow is a pill rather than a bare line, which is what gives
-              the column a top edge to hang off. Hairline border, no fill: on
-              white a filled chip would be the heaviest thing on the page.
-              Its tracking, and its desktop size, are in index.css
-              (`.cb-eyebrow`). */}
+          {/* The descriptor: the owner's positioning line, set like the page's
+              other mono labels (THE FILM's, the tool strip's): 11px bold caps,
+              0.25em tracking, the label grey. It was an outlined pill while it
+              held three words; at 96 characters it wraps, and a pill that
+              wraps reads as a blob, so it is a bare line with room between its
+              lines. The caps are CSS, so crawlers and screen readers get the
+              sentence as written. */}
           <p
             data-hero="eyebrow"
             data-hero-reveal
             data-hero-eyebrow
-            className="cb-eyebrow inline-flex items-center rounded-full border px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase md:text-[11px]"
-            style={{
-              borderColor: "var(--border)",
-              color: "var(--text-secondary)",
-            }}
+            className="cb-descriptor font-mono text-[11px] font-bold uppercase leading-[1.75] tracking-[0.25em] text-[var(--text-secondary)]"
           >
             {EYEBROW}
           </p>
 
-          {/* One h1, two tones of one family. HEADLINE_LINE_GAP is a real
-              character between the block lines, so the accessible and indexed
-              text reads "Your business just run better." rather than running
-              the lines together; block layout discards it on screen.
-              Its size, weight and tones are in index.css (`.cb-h1`): main's
-              medium Helvetica when the hero stacks, and the r8 mockup's
-              larger, heavier setting beside the brain on desktop, the second
-              line a grey that deepens towards its end.
-              Unlike main, neither line carries a reveal hook: the h1 is NEVER
-              hidden, because it can be the page's LCP element. */}
+          {/* One h1, one sentence in two tones of one family: the lead (the
+              loss) in ink, the tail (where it happens) in grey.
+              HEADLINE_LINE_GAP is a real character between the block lines,
+              so the accessible and indexed text reads "Stop losing customers
+              between the first enquiry and the final sale." rather than
+              running the halves together; block layout discards it on screen.
+              index.css sets its weight, tones and tracking (`.cb-h1`): main's
+              medium Helvetica when the hero stacks, and the r8 mockup's bold
+              beside the brain, the tail a grey that deepens towards its end.
+              hero-copy.css sets its size for this sentence: three lines beside
+              the brain ("Stop losing customers" / "between the first enquiry"
+              / "and the final sale."), four on a phone, each half balanced so
+              no line is left holding one word.
+              Neither line carries a reveal hook: the h1 is NEVER hidden,
+              because it can be the page's LCP element. */}
           <h1 id="hero-heading" data-hero="h1" className="cb-h1 mt-6 md:mt-7">
             <span className="cb-h1-lead block font-display">{HEADLINE_LEAD}</span>
             {HEADLINE_LINE_GAP}
