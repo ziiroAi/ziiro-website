@@ -1,0 +1,36 @@
+/* The hero column's measure and headline size for the revenue-leak copy (heroContent.ts): a 68-character headline
+   and a 96-character descriptor. Hero.tsx inlines this file, so the prerendered page carries it with the hero (Home
+   is a lazy chunk and the prerender links only the entry stylesheet; ToolMarquee does the same). The rest of the
+   hero's type and layout is index.css's (.cb-*); this takes over only the sizes the longer copy needs, under
+   index.css's own two media queries, so both switch layouts together. */
+
+/* Stacked (phones, tablets, portrait windows). "Stop losing customers" is 10.06em wide at this weight (500), so a
+   size of the phone's measure (its 24px gutters: 100vw - 48px) over 10.4 holds it on one line with 3% to spare,
+   down to a 320px phone, and the tail wraps in three short lines under it. Wider, it is index.css's 3.4rem cap,
+   and from a tablet's width the tail breaks after "enquiry" as it does beside the brain. */
+@media not all and (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .cb-hero .cb-h1 { font-size: clamp(1.5rem, calc((100vw - 48px) / 10.4), 3.4rem); }
+}
+
+/* Beside the brain. index.css places the brain from the copy's width: its dots 24px clear of a headline as wide as
+   6.8 x --h1, and its words clear of the support's 460px. The column takes the larger of the two and no more, so
+   nothing in it can reach the brain at any width. The headline is sized to set in three lines there, "Stop losing
+   customers" / "between the first enquiry" / "and the final sale.", the widest 11.23em at this weight (700), with
+   3% to spare, and a little more leading than index.css's 0.95, which was set for two lines. */
+@media (min-width: 1024px) and (min-aspect-ratio: 1/1) {
+  .cb-hero .cb-copy {
+    --copy-w: max(460px, 6.8 * var(--h1));
+    max-width: var(--copy-w);
+  }
+  .cb-hero .cb-h1 {
+    font-size: calc(var(--copy-w) / 11.6);
+    line-height: 1.02;
+  }
+}
+
+/* Even lines, so no line is left holding one word: each tone of the headline, and the descriptor. The support only
+   keeps its last line from being a single word. */
+.cb-hero .cb-h1-lead,
+.cb-hero .cb-h1-tail,
+.cb-hero .cb-descriptor { text-wrap: balance; }
+.cb-hero .cb-support { text-wrap: pretty; }

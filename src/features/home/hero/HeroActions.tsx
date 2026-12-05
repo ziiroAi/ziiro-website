@@ -6,8 +6,11 @@ import ArrowFillLink from "@/shared/ui/arrow-fill-link";
 
 /**
  * The two things a visitor can do from the hero. Both already exist on the
- * site — the strategy session is the standing offer, and "how it works" is the
- * process written out on /who-we-are — so neither button promises anything new.
+ * site — the paid session at /book-a-call is the standing offer, labelled here
+ * with what the visitor comes for ("Find My Revenue Leaks", the owner's CTA
+ * from the hero-copy brief, word for word), and "how it works" is the
+ * engagement written out at /docs#lifecycle — so neither button promises
+ * anything new.
  *
  * A filled near-black pill and an outlined one, side by side, wrapping to two
  * rows only when the line genuinely runs out. They used to be soft-cornered
@@ -69,9 +72,9 @@ const nudge: CSSProperties = {
   transitionTimingFunction: CSS_EASE.out,
 };
 
-// Sentence case, normal tracking, and small. Uppercase mono at wide tracking
-// made a 276px-wide button out of three words and read as decoration rather
-// than as a control.
+// The label's own case (the primary's is the owner's title case), normal
+// tracking, and small. Uppercase mono at wide tracking made a 276px-wide button
+// out of three words and read as decoration rather than as a control.
 //
 // `active:` is deliberately the press state rather than an onClick handler:
 // it engages on pointer-down and releases on pointer-up, which is the moment
@@ -107,7 +110,7 @@ export default function HeroActions() {
           ["--tw-ring-color" as string]: "var(--text-primary)",
         }}
       >
-        Book a call
+        Find My Revenue Leaks
         <Arrow
           className="group-hover:translate-x-[var(--nudge)] group-focus-visible:translate-x-[var(--nudge)]"
           style={nudge}

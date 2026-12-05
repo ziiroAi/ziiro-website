@@ -1,60 +1,49 @@
 /**
- * Every string the hero says, in one place.
+ * Every string the hero's column says, in one place (the two buttons carry
+ * their own labels, in HeroActions.tsx).
  *
- * All of it is drawn from positioning that already exists on the site — the
- * five HowItWorks steps, the WhatPowersZiiro stack, and the homepage SEO
- * description. Nothing here claims a client, a number, or a result the rest of
- * the site can't back up.
+ * The descriptor, the headline and the support are the owner's revenue-leak
+ * copy (hero-copy brief, 2026-12-06), word for word, British "enquiry"
+ * included. They are the owner's wording, so they are not polished here. None
+ * of them claims a client, a number or a result.
  */
 
 /**
- * The three stages an engagement actually runs in, which is the whole offer
- * taxonomy. It replaced "Business intelligence · Agentic AI", a noun stack that
- * named two capabilities and said nothing about sequence — and that three other
- * pages were opening with their own version of.
+ * The positioning line, set as the small mono descriptor over the h1.
  *
- * Home names the sequence and stops there. What each stage contains is
- * /products' job, and what it costs is /pricing's; this page only has to
- * establish that there are three of them and that they run in this order.
- *
- * Shorter than the line it replaced (27 characters against 34), which matters:
- * this renders in a fixed pill at 0.2em tracking, where length is the thing
- * that overflows it on a narrow phone.
+ * It replaced the "Diagnose · Build · Optimize" pill. The three stages are
+ * still the offer taxonomy where an engagement is bought (/products, /pricing,
+ * /docs); Home now opens on what Ziiro is for. At 96 characters it is a
+ * wrapped line rather than a pill (Hero.tsx): two lines beside the brain on
+ * most desktops, three on a phone.
  */
-export const EYEBROW = "Diagnose · Build · Optimize";
+export const EYEBROW =
+  "A business revenue and operations improvement partner that uses AI to implement the improvements";
 
 /**
- * The headline, in two tones of one sans family.
+ * The headline: one sentence in two tones of one sans family. Joined by
+ * HEADLINE_LINE_GAP (Hero.tsx), the two halves are the brief's headline
+ * exactly: "Stop losing customers between the first enquiry and the final
+ * sale."
  *
- * The lead sits in --text-primary and the tail drops to --text-secondary, so
- * the sentence reads as one thought that resolves rather than as two competing
- * lines. The previous treatment set the second line in an italic display serif
- * with a violet glow behind it; that worked on the old near-black field and
- * had nothing to sit on once the page went white, where a glow is a smudge and
- * a serif italic is simply a different voice arriving mid-sentence.
- *
- * The claim also changed. "AI that pays for itself" promised a return; this
- * promises the condition the return shows up as, which is the thing the rest
- * of the page can actually evidence.
- *
- * The tail is "just run better." and that is deliberate. It was briefly set as
- * "just runs better." on the assumption that the original was a typo; the
- * human corrected it back and asked for their wording verbatim, full stop
- * included. Do not re-agree it with "business" — this line is theirs.
+ * The lead, the loss, sits in --text-primary; the tail, where it happens,
+ * drops to --text-secondary, so the sentence turns once and resolves. The
+ * split is after "customers" for that reason and for a practical one: "Stop
+ * losing customers" is a run that can hold a single line both beside the
+ * brain and on a 320px phone, and hero-copy.css sizes the headline so that it
+ * does. The tail then breaks after "enquiry" on desktop and tablets (three
+ * lines in all) and into three short lines on a phone, never leaving a word on
+ * its own.
  */
-export const HEADLINE_LEAD = "Your business";
-export const HEADLINE_TAIL = "just run better.";
+export const HEADLINE_LEAD = "Stop losing customers";
+export const HEADLINE_TAIL = "between the first enquiry and the final sale.";
 
 /**
- * Home's one job is what Ziiro does and why the numbers come first, so this
- * line states the order of operations rather than the category Ziiro belongs
- * to. "Business intelligence first. AI second." was the latter, and /mission
- * and /who-we-are were both opening with a paraphrase of it.
- *
- * It stays on the measuring, not on the declining. Refusal is /mission's, and
- * saying it here too is what made the pages interchangeable in the first place.
+ * The brief's subheadline: what Ziiro does about the headline's loss, in the
+ * order it happens, the gaps found first and the systems built after. "Help
+ * recover" is the owner's hedge and stays: the hero promises no figure.
  */
 export const SUPPORT =
-  "We put a number on what your operations lose before we build anything, then build only what that number justifies.";
+  "Ziiro identifies the gaps in your sales and operations, then builds AI-powered systems to help recover missed opportunities, improve conversions and give you time back.";
 
 export const TRUST = "Hourly consultation · No pitch · You keep the roadmap";
