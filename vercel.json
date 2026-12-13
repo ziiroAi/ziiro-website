@@ -54,6 +54,11 @@
       "source": "/process",
       "destination": "/who-we-are",
       "permanent": true
+    },
+    {
+      "source": "/products",
+      "destination": "/work",
+      "permanent": true
     }
   ],
   "headers": [

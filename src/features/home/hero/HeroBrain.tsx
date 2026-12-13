@@ -168,6 +168,26 @@ export default function HeroBrain({ orbitRef }: { orbitRef?: RefObject<OrbitHand
       className="glass-brain"
       data-live={scene ? "" : undefined}
     >
+      {/* The brand duotone (design guide, 12 Dec 2026). The brain is drawn in
+          grey chrome, still and live alike; this maps its luminance onto the
+          palette, deep forest green in the folds through a mid green to the
+          page's own pale ground at the glints, so the white the scene clears
+          to lands exactly on --background. Shape, pose and motion are
+          untouched: only the colour of each pixel changes. Applied to both
+          layers in index.css (.glass-brain-still, .glass-brain-canvas-box). */}
+      <svg width="0" height="0" className="absolute" focusable="false">
+        <filter id="brain-duotone" colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"
+          />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.098 0.267 0.929" />
+            <feFuncG type="table" tableValues="0.204 0.420 0.953" />
+            <feFuncB type="table" tableValues="0.176 0.357 0.922" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <picture className="contents">
         <source type="image/avif" srcSet={STILL_AVIF_SRCSET} sizes={STILL_SIZES} />
         <img

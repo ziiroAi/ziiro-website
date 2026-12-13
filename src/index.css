@@ -50,13 +50,20 @@
      ═══════════════════════════════════════════════════════════════════════ */
   :root,
   .dark {
-    --background: #FFFFFF;
-    --surface: #FFFFFF;
-    --foreground: #0A0A0A;
+    /* The 12 Dec 2026 design guide: pale, softly green-tinted neutrals and
+       a deep forest green carry the page; the bright yellow-green
+       (--highlight) is for emphasis only, and only ever as a fill under
+       forest-green ink or as ink on forest green (it is 1.08:1 on the page).
+       Contrast on --background: primary 11.86, secondary 5.46, muted 5.21. */
+    --background: #EDF3EB;
+    --surface: #F6F8F2;
+    --foreground: #19342D;
+    --muted-surface: #E3EBE2;
+    --highlight: #E9F078;
 
-    --text-primary: #0A0A0A;
-    --text-secondary: #6B6B6B;
-    --text-muted: #767676;
+    --text-primary: #19342D;
+    --text-secondary: #506660;
+    --text-muted: #55695F;
 
     /* The duotone is gone. The site is black ink on white paper and nothing
        carries a hue.
@@ -67,25 +74,25 @@
        another slice's files, and a deleted var() would have silently resolved
        to nothing. --accent is now simply emphasis, and the weight of the ink
        is the only thing it varies. */
-    --accent: #0A0A0A;
-    --accent-light: #6B6B6B;
-    --accent-surface: rgba(10, 10, 10, 0.05);
+    --accent: #19342D;
+    --accent-light: #506660;
+    --accent-surface: rgba(25, 52, 45, 0.06);
 
-    --border: rgba(10, 10, 10, 0.10);
-    --border-strong: rgba(10, 10, 10, 0.16);
+    --border: #C8D6CD;
+    --border-strong: #B2C4B9;
 
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(10, 10, 10, 0.08);
+    --glass-bg: rgba(237, 243, 235, 0.72);
+    --glass-border: rgba(25, 52, 45, 0.10);
     --glass-blur: 40px;
-    --glass-shadow: 0 8px 32px rgba(10, 10, 10, 0.06);
-    --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow: 0 8px 32px rgba(25, 52, 45, 0.07);
+    --glass-inset-highlight: inset 0 1px 0 rgba(246, 248, 242, 0.9);
 
     /* Neomorphism on white has nowhere to go darker than a light grey before
        it starts looking like a bruise, so the pair is kept very close
        together and the effect stays a suggestion rather than a shape. */
-    --neo-shadow-dark: #ECECEC;
-    --neo-shadow-light: #FFFFFF;
-    --neo-bg: #FFFFFF;
+    --neo-shadow-dark: #E3EBE2;
+    --neo-shadow-light: #F6F8F2;
+    --neo-bg: #EDF3EB;
 
     /* --gradient-accent, --gradient-text and --gradient-surface used to sit
        here. All three are deleted rather than neutralised: a gradient token is
@@ -93,9 +100,9 @@
        this site are structural fades to transparent, which belong to the
        element doing the fading and not to a shared token. */
 
-    --radius: 0.875rem;
-    --radius-lg: 1.5rem;
-    --radius-xl: 2rem;
+    --radius: 0.35rem;
+    --radius-lg: 0.35rem;
+    --radius-xl: 0.35rem;
 
     /* The page-wide lights existed to give a black ground something to do.
        On white they can only tint the paper, and the paper is the point, so
@@ -121,16 +128,16 @@
 
        Deliberately HSL triplets rather than hex, because `hsl(var(--x))` in
        the Tailwind config only parses if the variable is bare channel values. */
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 4%;
-    --primary: 0 0% 4%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 42%;
+    --popover: 80 30% 96%;
+    --popover-foreground: 164 35% 15%;
+    --primary: 164 35% 15%;
+    --primary-foreground: 105 26% 94%;
+    --secondary: 113 18% 90%;
+    --muted: 113 18% 90%;
+    --muted-foreground: 162 12% 36%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --ring: 0 0% 4%;
+    --ring: 164 35% 15%;
 
     /* ── Hero tokens ──────────────────────────────────────────────────────
        These used to live only inside [data-hero-dark]. The hero is no longer
@@ -138,14 +145,14 @@
        to the shared palette. The warm/cool pair that used to be a duotone is
        now just two steps of grey, so the orb and the rails are modelled in
        value instead of in hue. */
-    --hero-bg: #FFFFFF;
-    --hero-ink: #0A0A0A;
-    --hero-dim: #6B6B6B;
-    --hero-faint: #9A9A9A;
-    --hero-line: rgba(10, 10, 10, 0.10);
-    --hero-accent: #0A0A0A;
-    --hero-cool: #6B6B6B;
-    --hero-highlight: #9A9A9A;
+    --hero-bg: #EDF3EB;
+    --hero-ink: #19342D;
+    --hero-dim: #506660;
+    --hero-faint: #7A8C84;
+    --hero-line: rgba(25, 52, 45, 0.14);
+    --hero-accent: #19342D;
+    --hero-cool: #506660;
+    --hero-highlight: #7A8C84;
 
     /* ── Directory tokens ─────────────────────────────────────────────────
        Same move: hoisted out of [data-dir-dark] and re-pointed at the light
@@ -155,13 +162,13 @@
        LIVE label, and in FlowView the automated steps stay legible against
        the unautomated ones as ink against --dir-faint rather than as orange
        against grey. */
-    --dir-bg: #FFFFFF;
-    --dir-ink: #0A0A0A;
-    --dir-dim: #6B6B6B;
-    --dir-faint: #767676;
-    --dir-line: rgba(10, 10, 10, 0.10);
-    --dir-line-strong: rgba(10, 10, 10, 0.16);
-    --dir-live: #0A0A0A;
+    --dir-bg: #EDF3EB;
+    --dir-ink: #19342D;
+    --dir-dim: #506660;
+    --dir-faint: #55695F;
+    --dir-line: rgba(25, 52, 45, 0.14);
+    --dir-line-strong: rgba(25, 52, 45, 0.22);
+    --dir-live: #19342D;
   }
 }
 
@@ -171,7 +178,7 @@
   }
 
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     background: var(--background);
     color: var(--text-primary);
     min-height: 100vh;
@@ -201,7 +208,7 @@
      same stack as `font-sans`. Bold at -0.02em was an Instrument Sans setting;
      Helvetica at those values reads as a heavy, closed-up block. */
   .display-font {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
@@ -268,7 +275,7 @@
   /* ─── Neomorphic Button ─── */
   .neo-button {
     background: var(--neo-bg);
-    border-radius: 50px;
+    border-radius: 0.35rem;
     box-shadow:
       4px 4px 8px var(--neo-shadow-dark),
       -4px -4px 8px var(--neo-shadow-light);
@@ -287,13 +294,13 @@
   .mini-morph {
     background: var(--surface);
     border: 0.5px solid var(--border);
-    box-shadow: 0 2px 8px rgba(10, 10, 10, 0.05);
+    box-shadow: 0 2px 8px rgba(25, 52, 45, 0.06);
     border-radius: var(--radius);
     transition: all 0.3s ease;
   }
 
   .mini-morph:hover {
-    box-shadow: 0 4px 16px rgba(10, 10, 10, 0.08);
+    box-shadow: 0 4px 16px rgba(25, 52, 45, 0.09);
     transform: translateY(-1px);
   }
 
@@ -311,7 +318,7 @@
   .btn-primary {
     background: var(--text-primary);
     border: none;
-    border-radius: 50px;
+    border-radius: 0.35rem;
     @apply px-8 py-3 font-semibold transition-all duration-300;
     color: var(--background);
   }
@@ -320,7 +327,7 @@
     transform: translateY(-2px);
     /* Was a blue glow that belonged to no token and to no ground. On white a
        lift reads better as a shadow of the ink than as a coloured halo. */
-    box-shadow: 0 12px 32px rgba(10, 10, 10, 0.12);
+    box-shadow: 0 12px 32px rgba(25, 52, 45, 0.12);
   }
 
   .btn-glass {
@@ -328,7 +335,7 @@
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     border: 1px solid var(--border);
-    border-radius: 50px;
+    border-radius: 0.35rem;
     color: var(--text-primary);
   }
 
@@ -585,6 +592,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* The brand duotone, defined inline in HeroBrain.tsx. */
+  filter: url(#brain-duotone);
 }
 
 /* Tailwind's preflight caps every img at max-width: 100%. `cover` keeps the
@@ -790,23 +799,23 @@ html:not(.js) [data-reveal] {
    ══════════════════════════════════════════════════════════════════════════ */
 
 [data-dir-dark] {
-  --dir-bg: #FFFFFF;
-  --dir-ink: #0A0A0A;
-  --dir-dim: #6B6B6B;
-  --dir-faint: #767676;
-  --dir-line: rgba(10, 10, 10, 0.10);
-  --dir-line-strong: rgba(10, 10, 10, 0.16);
+  --dir-bg: #EDF3EB;
+  --dir-ink: #19342D;
+  --dir-dim: #506660;
+  --dir-faint: #55695F;
+  --dir-line: rgba(25, 52, 45, 0.14);
+  --dir-line-strong: rgba(25, 52, 45, 0.22);
   /* No longer an accent at all. Ink, like everything else: the status dot
      reads from its pulse and its mono label rather than from a hue, and
      FlowView's automated steps read as ink against --dir-faint. */
-  --dir-live: #0A0A0A;
+  --dir-live: #19342D;
 
   /* Shared tokens, re-asserted rather than re-pointed. */
-  --background: #FFFFFF;
-  --text-primary: #0A0A0A;
-  --text-secondary: #6B6B6B;
-  --border: rgba(10, 10, 10, 0.10);
-  --border-strong: rgba(10, 10, 10, 0.16);
+  --background: #EDF3EB;
+  --text-primary: #19342D;
+  --text-secondary: #506660;
+  --border: #C8D6CD;
+  --border-strong: #B2C4B9;
 
   background: var(--dir-bg);
   color: var(--dir-ink);
@@ -957,11 +966,11 @@ html:not(.js) [data-reveal] {
 @media (prefers-contrast: more) {
   :root,
   .dark {
-    --text-secondary: #4A4A4A;
-    --text-muted: #5E5E5E;
-    --border: rgba(10, 10, 10, 0.32);
-    --border-strong: rgba(10, 10, 10, 0.55);
-    --accent-surface: rgba(10, 10, 10, 0.12);
+    --text-secondary: #3B5149;
+    --text-muted: #445A51;
+    --border: rgba(25, 52, 45, 0.36);
+    --border-strong: rgba(25, 52, 45, 0.58);
+    --accent-surface: rgba(25, 52, 45, 0.12);
   }
 
   /* Same reasoning as the block above: a frosted bar is a low-contrast bar,
@@ -1029,16 +1038,16 @@ html:not(.js) [data-reveal] {
 :root {
   /* Sampled off the reference. Every grey in it is cool (blue above red),
      which is most of why it reads as one system with the cobalt. */
-  --cb-ink: #0A0A0C;
+  --cb-ink: #19342D;
   /* The strip's grey figures. The reference
      sets them lighter still (#878A9C to #9395A6, 2.96 to 3.42:1), which fails
      AA for 11px text. So: match the reference's weight (500) but hold the
      colour at the lightest value of the same hue that passes
      4.5:1 on white. This is it, 4.59:1. */
-  --cb-muted: #727489;
+  --cb-muted: #55695F;
   /* Dark mono at weight 500 ([ 08 DEPARTMENTS ]): a step off pure ink so the
      heavier stem holds the reference's tone. 16.1:1. */
-  --cb-ink-500: #202124;
+  --cb-ink-500: #1F3B33;
 
   /* One reference pixel. --vw is the layout width WITHOUT a classic scrollbar,
      published by Hero.tsx; 100vw would include it and push the flush-right
@@ -1055,7 +1064,7 @@ html:not(.js) [data-reveal] {
 .cb-hero {
   position: relative;
   overflow-x: clip;
-  background: #FFFFFF;
+  background: var(--background);
   color: var(--cb-ink);
 }
 
@@ -1122,9 +1131,9 @@ html:not(.js) [data-reveal] {
    each, a mono number, a bold tracked name and the role in regular dark
    grey. No accent colour. */
 .zo-root {
-  --zo-ink: #000000;
-  --zo-muted: #2C2E33;
-  --zo-navy: #0A1330;
+  --zo-ink: #19342D;
+  --zo-muted: #2E4A41;
+  --zo-navy: #19342D;
   position: absolute;
   inset: 0;
 }
@@ -1174,7 +1183,7 @@ html:not(.js) [data-reveal] {
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--background);
   box-shadow: inset 0 0 0 1.2px var(--zo-navy);
 }
 .zo-dot::after {
@@ -1304,7 +1313,7 @@ html:not(.js) [data-reveal] {
   .cb-h1-lead,
   .cb-h1-tail { font-weight: 700; }
   .cb-h1-tail {
-    background: linear-gradient(90deg, #8E8D91, #57565B);
+    background: linear-gradient(90deg, #6E847A, #3B5149);
     background-clip: text;
     color: transparent;
   }
@@ -1657,3 +1666,418 @@ html:not(.js) [data-reveal] {
   margin-left: 0.25cqw;
   margin-bottom: 1.2cqw;
 }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WORK EXAMPLES AND APPROACH (December 2026 repositioning)
+   The guide's yellow-green is emphasis only. It is 1.08:1 against the page,
+   so it is never text on the page: it is a fill under forest-green ink (the
+   stage tag, a selection) or ink on a forest-green ground.
+   ══════════════════════════════════════════════════════════════════════════ */
+::selection {
+  background: var(--highlight);
+  color: var(--text-primary);
+}
+
+/* The recorded stage of a piece of work: the one fill on a work row. The
+   guide's softened corner, not a pill, so it reads as a label and never as a
+   second button beside the row's own link. */
+.stage-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.35rem;
+  background: var(--highlight);
+  color: var(--text-primary);
+  padding: 0.3rem 0.6rem;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.work-row {
+  border-radius: 0.35rem;
+  transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover,
+.work-row:focus-visible {
+  background: var(--surface);
+}
+.work-row:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+.work-row__arrow {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover .work-row__arrow,
+.work-row:focus-visible .work-row__arrow {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-row:hover .work-row__arrow,
+  .work-row:focus-visible .work-row__arrow {
+    transform: none;
+  }
+}
+
+/* The example workflow: three steps on one forest-green panel, the only dark
+   ground on the page above the footer, and the one place the yellow-green is
+   ink. 10.95:1 on #19342d. */
+.workflow-panel {
+  border-radius: 0.35rem;
+  background: var(--text-primary);
+  color: var(--background);
+}
+.workflow-panel__accent { color: var(--highlight); }
+.workflow-panel__dim { color: rgba(237, 243, 235, 0.72); }
+.workflow-panel__line { border-color: rgba(237, 243, 235, 0.18); }
+
+/* Case-study tables: the catalog's comparisons, set as data rather than as a
+   grid of boxes. Numerals are tabular wherever they appear. */
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.case-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+.case-table td {
+  vertical-align: top;
+  color: var(--text-secondary);
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.case-table td:first-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* SOFTENED CORNERS (design guide, 12 Dec 2026: corner radius .35rem, "subtly
+   softened corners rather than pronounced curves"). Every pill on the site is
+   `rounded-full` with horizontal padding: the buttons, the arrow-fill links,
+   the film's chips and the status chips. Dots, icon circles, the logo pill
+   (padded inline, not by class) and the footer's round social marks carry no
+   `px-` class, so they stay round. Unlayered and attribute-qualified, so it
+   outranks Tailwind's `.rounded-full` utility. The footer is left exactly as
+   it was, at the owner's request. */
+.rounded-full[class*="px-"]:not(.site-footer *) {
+  border-radius: 0.35rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SYSTEM DIAGRAM (features/work/SystemDiagram.tsx)
+   Boxes on a grid, lines routed between them in an SVG layer, one marker
+   carrying the work. Four kinds of box, and the kind is the colour:
+     step    the system: card surface, hairline
+     source  in / output out: the page itself, a stronger outline
+     person  where a person decides: the guide's yellow-green
+     record  the record everything writes to: forest green
+   On a phone the grid is transposed (columns become rows).
+   ══════════════════════════════════════════════════════════════════════════ */
+.sd {
+  margin: 0;
+}
+
+.sd__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 56px 36px;
+  align-items: center;
+  padding: 30px 18px 18px;
+}
+
+.sd__item {
+  grid-column: var(--c) / span var(--cs);
+  grid-row: var(--r) / span var(--rs);
+}
+
+@media (max-width: 767px) {
+  .sd__grid {
+    grid-template-columns: repeat(var(--rows), minmax(0, 1fr));
+    gap: 44px 14px;
+    padding: 26px 4px 8px;
+  }
+  .sd__item {
+    grid-column: var(--r) / span var(--rs);
+    grid-row: var(--c) / span var(--cs);
+  }
+}
+
+/* Departments and layers: a quiet band behind their boxes, labelled on its
+   top edge. Behind the lines, which are behind the boxes. */
+.sd__group {
+  position: relative;
+  z-index: 0;
+  align-self: stretch;
+  margin: -16px -14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--muted-surface) 55%, transparent);
+}
+.sd__group-label {
+  position: absolute;
+  top: -0.7em;
+  left: 12px;
+  padding: 0 6px;
+  background: var(--background);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .sd__group { margin: -12px -6px; }
+}
+
+.sd__edges {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sd__edges--top { z-index: 3; }
+
+.sd__edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+  transition: stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.3s;
+}
+.sd__edge--feedback { stroke-dasharray: 4 5; }
+.sd__edge.is-lit { stroke: var(--text-primary); stroke-width: 2.4; }
+.sd__edge.is-related { stroke: var(--text-primary); stroke-width: 2.6; }
+
+/* THE DATA ON THE LINES. A stream of round dots over every connection,
+   running from source to target: a dash pattern whose offset is animated by
+   exactly one period, so it loops seamlessly at a constant speed in px
+   whatever the line's length. Negative offset moves the pattern toward the
+   end of the path, which is the arrow.
+     resting line   forest dots, faint, unhurried
+     reached line   yellow-green dots on the dark line, quicker
+     hovered links  the quickest: the box's inputs and outputs, live
+   Runs only while .sd[data-flow] is set (on screen, visible tab, motion
+   allowed). Without it the dots hold still, which still shows direction. */
+.sd__flow {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 11;
+  opacity: 0.4;
+  animation: sd-flow 1.5s linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s;
+}
+.sd[data-flow] .sd__flow { animation-play-state: running; }
+.sd__flow.is-lit {
+  stroke: var(--highlight);
+  stroke-width: 2.8;
+  opacity: 1;
+  animation-duration: 0.85s;
+}
+.sd__flow.is-related {
+  stroke: var(--highlight);
+  stroke-width: 3;
+  opacity: 1;
+  animation-duration: 0.6s;
+}
+.sd__flow.is-dim { opacity: 0.12; }
+@keyframes sd-flow {
+  to { stroke-dashoffset: -11.01; }
+}
+.sd__edge.is-dim { opacity: 0.35; }
+.sd__arrow {
+  stroke: var(--text-primary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The line drawing in behind the marker. */
+.sd__draw {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sd__token { transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+.sd__token-core {
+  fill: var(--highlight);
+  stroke: var(--text-primary);
+  stroke-width: 1.6;
+}
+.sd__token-halo {
+  fill: var(--highlight);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Waiting on a person: the halo breathes, slowly, until they decide. */
+.sd__token.is-waiting .sd__token-halo {
+  animation: sd-wait 1.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes sd-wait {
+  0%, 100% { transform: scale(0.75); opacity: 0.5; }
+  50% { transform: scale(1.35); opacity: 0.18; }
+}
+
+.sd__node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 11px 13px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sd__node--source,
+.sd__node--output {
+  background: var(--background);
+  border-color: var(--border-strong);
+}
+.sd__node--person {
+  background: var(--highlight);
+  border-color: color-mix(in srgb, var(--text-primary) 22%, var(--highlight));
+}
+.sd__node--record {
+  align-self: stretch;
+  justify-content: center;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--background);
+}
+
+.sd__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.sd__glyph { flex-shrink: 0; }
+.sd__sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.sd__node--person .sd__sub { color: color-mix(in srgb, var(--text-primary) 78%, var(--highlight)); }
+.sd__node--record .sd__sub { color: rgba(237, 243, 235, 0.74); }
+
+@media (max-width: 767px) {
+  .sd__node { padding: 8px 9px 9px; }
+  .sd__label { font-size: 12.5px; }
+  .sd__sub { font-size: 11px; }
+}
+
+.sd__node.is-reached { border-color: var(--border-strong); }
+.sd__node--record.is-reached { border-color: var(--text-primary); }
+.sd__node.is-active,
+.sd__node.is-hover {
+  box-shadow: 0 0 0 2px var(--text-primary), 0 10px 24px -10px rgba(25, 52, 45, 0.35);
+}
+.sd__node.is-dim { opacity: 0.45; }
+.sd__node:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+
+/* First view: the boxes arrive column by column, then the lines. Content is
+   visible without script (html.js is set by index.html before paint). */
+/* An animation, not a transition, so the column delay applies to the
+   entrance only and never to the hover states that follow it. */
+.js .sd:not([data-in]) .sd__node { opacity: 0; }
+.js .sd:not([data-in]) .sd__edges { opacity: 0; }
+.js .sd[data-in] .sd__node { animation: sd-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards; }
+.sd .sd__edges { transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+@keyframes sd-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* The readout: where the marker is, what that step does, and the controls. */
+.sd__readout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  min-height: 8.5rem;
+}
+.sd__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.sd__now {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.sd__detail {
+  margin-top: 6px;
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.sd__controls { display: flex; gap: 8px; flex-shrink: 0; }
+.sd__ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.35rem;
+  color: var(--text-primary);
+  background: var(--background);
+  transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+}
+.sd__ctl:hover { background: var(--text-primary); color: var(--background); }
+.sd__ctl:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .sd__readout { flex-direction: column-reverse; gap: 16px; min-height: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sd[data-in] .sd__node { animation-name: sd-in-still; }
+  .sd__node { transition-property: box-shadow, border-color, opacity; }
+  .sd__token.is-waiting .sd__token-halo { animation: none; }
+}
+
+@keyframes sd-in-still {
+  from { opacity: 0; }
+}
+
+/* Legend swatches, keyed to the four kinds. */
+.sd-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); }
+.sd-key--step { background: var(--surface); border-color: var(--border); }
+.sd-key--io { background: var(--background); }
+.sd-key--person { background: var(--highlight); border-color: color-mix(in srgb, var(--text-primary) 22%, var(--highlight)); }
+.sd-key--record { background: var(--text-primary); border-color: var(--text-primary); }

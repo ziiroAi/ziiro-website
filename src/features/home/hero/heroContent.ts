@@ -17,8 +17,7 @@
  * wrapped line rather than a pill (Hero.tsx): two lines beside the brain on
  * most desktops, three on a phone.
  */
-export const EYEBROW =
-  "A business revenue and operations improvement partner that uses AI to implement the improvements";
+export const EYEBROW = "Business improvement";
 
 /**
  * The headline: one sentence in two tones of one sans family. Joined by
@@ -35,8 +34,11 @@ export const EYEBROW =
  * lines in all) and into three short lines on a phone, never leaving a word on
  * its own.
  */
-export const HEADLINE_LEAD = "Stop losing customers";
-export const HEADLINE_TAIL = "between the first enquiry and the final sale.";
+// December 2026 repositioning (ziiro.polsia.io): the headline is the
+// positioning itself. Was "Stop losing customers / between the first enquiry
+// and the final sale."
+export const HEADLINE_LEAD = "Technology partner";
+export const HEADLINE_TAIL = "for operations and revenue.";
 
 /**
  * The brief's subheadline: what Ziiro does about the headline's loss, in the
@@ -44,6 +46,6 @@ export const HEADLINE_TAIL = "between the first enquiry and the final sale.";
  * recover" is the owner's hedge and stays: the hero promises no figure.
  */
 export const SUPPORT =
-  "Ziiro identifies the gaps in your sales and operations, then builds AI-powered systems to help recover missed opportunities, improve conversions and give you time back.";
+  "We study how work moves, find the leaks, and build tailored AI-assisted systems for operations, marketing and sales.";
 
-export const TRUST = "Hourly consultation · No pitch · You keep the roadmap";
+export const TRUST = "Strategy sessions · Workflow mapping · Tailored AI-assisted systems";

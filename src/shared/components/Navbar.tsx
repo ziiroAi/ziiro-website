@@ -47,9 +47,12 @@ import { scrollTo } from "@/shared/motion/SmoothScroll";
  */
 
 const LINKS = [
-  { label: "Mission", to: "/mission" },
+  // December 2026: the repositioning's two words, "Approach" and "Work
+  // examples", lead the bar; Who We Are stays as the third. Mission keeps
+  // its footer link.
+  { label: "Approach", to: "/approach" },
+  { label: "Work examples", to: "/work" },
   { label: "Who We Are", to: "/who-we-are" },
-  { label: "Products", to: "/products" },
   // Three items, and Contact is deliberately not one of them. It was added
   // here briefly when the Book a Call CTA was repointed, on the reasoning that
   // Contact would otherwise leave the header entirely; the human saw the

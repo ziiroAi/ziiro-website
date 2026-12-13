@@ -8,6 +8,7 @@ import {
 } from "react";
 import { Link } from "react-router-dom";
 import ErrorBoundary from "@/shared/components/ErrorBoundary";
+import { ASK } from "@/features/work/ClosingAsk";
 
 const DotArt3D = lazy(() => import("@/ogl/DotArt3D"));
 
@@ -188,20 +189,24 @@ export default function DotArtSection() {
               canvas is paper now and the dots are the dark marks on it, so the
               closing ask is set the way the rest of the page is set and the
               button is the same filled black pill as the other CTAs. */}
+            {/* December 2026: the closing ask is the work catalog's, shared
+                with every other page's close (features/work/ClosingAsk). The
+                button goes to /contact, whose form is the reply address and
+                message the line beneath the headline asks for. */}
             <span className="mb-6 font-mono text-[11px] uppercase tracking-[0.4em] text-[var(--text-muted)]">
-              The beginning
+              {ASK.eyebrow}
             </span>
             <h2 className="max-w-3xl px-6 text-4xl font-semibold tracking-tight text-[var(--text-primary)] md:text-6xl">
-              Ready to build?
+              {ASK.title}
             </h2>
             <p className="mt-4 max-w-md px-6 text-sm text-[var(--text-secondary)]">
-              An hourly consultation. No pitch.
+              {ASK.body}
             </p>
             <Link
-              to="/book-a-call"
+              to="/contact"
               className="pointer-events-auto mt-10 rounded-full bg-[var(--text-primary)] px-8 py-3.5 text-xs font-semibold uppercase tracking-wide text-[var(--background)] transition-opacity hover:opacity-85"
             >
-              Book a call
+              {ASK.primary}
             </Link>
           </div>
         </div>

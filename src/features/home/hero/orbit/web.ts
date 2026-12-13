@@ -69,10 +69,11 @@ export interface WebFrame {
   t: number;
 }
 
-/** The strings: the mockup's ink blue, #1e2a45. */
-const STRING = "30, 42, 69";
-/** The dots: a deeper navy. */
-const DOT = "8, 20, 48";
+/** The strings: the brand's forest green, #19342d (design guide, 12 Dec
+ *  2026). Was the mockup's ink blue, #1e2a45. */
+const STRING = "25, 52, 45";
+/** The dots: a deeper forest green. */
+const DOT = "14, 36, 30";
 
 const TAU = Math.PI * 2;
 

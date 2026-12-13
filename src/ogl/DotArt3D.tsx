@@ -17,7 +17,7 @@ const FOV = 50;
 
 /** The dots' ink, linear-ish 0..1 RGB. #0A0A0A, the page's own --text-primary:
  *  the sculpture is drawn on paper, so a dot is a mark and not a light. */
-const INK = [0.04, 0.04, 0.04];
+const INK = [0.098, 0.204, 0.176];
 
 function isMobile(): boolean {
   return window.innerWidth < 768;

@@ -1,14 +1,22 @@
 import SEO from "@/shared/components/SEO";
 import Hero from "@/features/home/hero/Hero";
 import BrandFilm from "@/features/home/sections/BrandFilm";
-import SystemDirectory from "@/features/home/directory/SystemDirectory";
-import FinalCta from "@/features/home/sections/FinalCta";
+import Approach from "@/features/home/sections/Approach";
+import WorkExamples from "@/features/home/sections/WorkExamples";
 import DotArtSection from "@/features/home/sections/DotArtSection";
 import { ToolMarquee } from "@/features/home/tool-marquee/ToolMarquee";
 import ScrollScene, { SectionSeam } from "@/shared/motion/ScrollScene";
 
 /**
  * One continuous story, not a stack of sections.
+ *
+ * DECEMBER 2026 REPOSITIONING. The page now runs Hero → tools → film →
+ * Approach (#approach) → Work examples (#work) → the dot-art ending, whose ask
+ * is "Talk through what could work better." The departments map
+ * (SystemDirectory) moved to /approach, and FinalCta's hourly-session panel
+ * left the page: the closing ask over the sphere is the page's one ask. Both
+ * components are kept in the tree. The notes below describe the page before
+ * that change and are kept for their reasoning about the scroll scenes.
  *
  * Continuity is carried by the content itself rather than by a background
  * effect: every block below the hero is scrub-linked to scroll via
@@ -64,8 +72,8 @@ export default function Home() {
   return (
     <div className="relative">
       <SEO
-        title="AI That Earns Its Cost: Diagnose, Build, Optimize"
-        description="The order is the product: measure what an operation costs, price what fixing it is worth, then build only what that math supports."
+        title="Technology Partner for Operations and Revenue"
+        description="ziiro studies how work moves, finds where time and money leak, and builds tailored AI-assisted systems for sales and operations."
         canonical="/"
       />
 
@@ -99,8 +107,8 @@ export default function Home() {
             object, and travel that reads as arrival on a paragraph reads as
             the diagram sliding. It leaves on the same decisive curve as
             everything else, so the hero's dark field hands over cleanly. */}
-        <ScrollScene rise={20}>
-          <SystemDirectory />
+        <ScrollScene rise={30}>
+          <Approach />
         </ScrollScene>
 
         {/* The page's only seam. It used to open HowItWorks, with a second one
@@ -112,8 +120,10 @@ export default function Home() {
             avoid; none would run the diagram into the ask with no boundary at
             all. */}
         <SectionSeam />
+        {/* `hold`: the work list is worked with (every row is a link), so it
+            arrives and never dims, the same courtesy FinalCta had. */}
         <ScrollScene rise={30} hold>
-          <FinalCta />
+          <WorkExamples />
         </ScrollScene>
       </div>
 

@@ -99,7 +99,7 @@ export const PIPELINES: Pipeline[] = [
     ],
     tags: ["transcribe", "cut", "caption"],
     icon: "film",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "ingest-agent",
@@ -253,7 +253,7 @@ export const PIPELINES: Pipeline[] = [
     ],
     tags: ["capture", "retrieve", "answer"],
     icon: "brain",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "ingest-brain",
@@ -396,7 +396,7 @@ export const PIPELINES: Pipeline[] = [
     ],
     tags: ["analyse", "concept", "render"],
     icon: "ruler",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "space-agent",
@@ -562,7 +562,7 @@ export const PIPELINES: Pipeline[] = [
     integrations: ["Business data", "Metric store", "LLM reasoning"],
     tags: ["collect", "compute", "narrate"],
     icon: "chart",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "collect",
@@ -620,7 +620,7 @@ export const PIPELINES: Pipeline[] = [
     ],
     tags: ["discover", "qualify", "outreach"],
     icon: "search",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "research",
@@ -802,7 +802,7 @@ export const PIPELINES: Pipeline[] = [
     integrations: ["Email / messaging", "Call transcription", "CRM"],
     tags: ["replies", "calls", "closing"],
     icon: "compass",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "sweep",
@@ -862,7 +862,7 @@ export const PIPELINES: Pipeline[] = [
     ],
     tags: ["research", "write", "publish"],
     icon: "pen",
-    accent: "#0A0A0A",
+    accent: "#19342D",
     agents: [
       {
         id: "researcher",

@@ -98,7 +98,7 @@ export default function HeroActions() {
           colour: the fill is --text-primary, and the only honest lighter
           version of it on this page is itself over the white ground. */}
       <Link
-        to="/book-a-call"
+        to="/contact"
         className={`${base} hover:opacity-[0.86] focus-visible:opacity-[0.86]`}
         style={{
           ...micro,
@@ -110,7 +110,7 @@ export default function HeroActions() {
           ["--tw-ring-color" as string]: "var(--text-primary)",
         }}
       >
-        Find My Revenue Leaks
+        Talk through a workflow
         <Arrow
           className="group-hover:translate-x-[var(--nudge)] group-focus-visible:translate-x-[var(--nudge)]"
           style={nudge}
@@ -133,7 +133,7 @@ export default function HeroActions() {
           A cross-page hash needs no Lenis interception, because App's
           ScrollToTop owns landing on a hash after a route change, so the
           handler went with it. */}
-      <ArrowFillLink to="/docs#lifecycle">See how it works</ArrowFillLink>
+      <ArrowFillLink to="/approach">See how it works</ArrowFillLink>
     </div>
   );
 }

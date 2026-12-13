@@ -32,7 +32,9 @@ const Terms = lazy(() => import("@/pages/Terms"));
 const Pricing = lazy(() => import("@/pages/Pricing"));
 const Mission = lazy(() => import("@/pages/Mission"));
 const WhoWeAre = lazy(() => import("@/pages/WhoWeAre"));
-const Products = lazy(() => import("@/pages/Products"));
+const Approach = lazy(() => import("@/pages/Approach"));
+const Work = lazy(() => import("@/pages/Work"));
+const WorkCase = lazy(() => import("@/pages/WorkCase"));
 const Docs = lazy(() => import("@/pages/Docs"));
 const Careers = lazy(() => import("@/pages/Careers"));
 const Faq = lazy(() => import("@/pages/Faq"));
@@ -208,7 +210,11 @@ export function AppRoutes() {
       <Route path="/pricing" element={<Pricing />} />
       <Route path="/mission" element={<Mission />} />
       <Route path="/who-we-are" element={<WhoWeAre />} />
-      <Route path="/products" element={<Products />} />
+      <Route path="/approach" element={<Approach />} />
+      <Route path="/work" element={<Work />} />
+      <Route path="/work/:slug" element={<WorkCase />} />
+      {/* Products gave way to the work examples (December 2026). */}
+      <Route path="/products" element={<Navigate to="/work" replace />} />
       <Route path="/docs" element={<Docs />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/faq" element={<Faq />} />

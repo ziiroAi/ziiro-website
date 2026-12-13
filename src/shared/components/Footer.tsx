@@ -61,7 +61,8 @@ const COLUMNS: { head: string; links: { label: string; to: string }[] }[] = [
     links: [
       { label: "Book a Call", to: "/book-a-call" },
       { label: "Pricing", to: "/pricing" },
-      { label: "Products", to: "/products" },
+      { label: "Approach", to: "/approach" },
+      { label: "Work examples", to: "/work" },
     ],
   },
   {

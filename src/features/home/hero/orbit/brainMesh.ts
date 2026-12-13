@@ -49,7 +49,7 @@ const SCALE = 1.05 / 127;
 const Y_OFFSET = 0.46;
 
 /** The ink: near-black, with a little of the web's navy in it. */
-const INK = "12, 18, 32";
+const INK = "16, 38, 32";
 
 const TAU = Math.PI * 2;
 
