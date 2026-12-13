@@ -161,7 +161,7 @@ function Frame({
   return (
     <div className={flush ? "pt-6" : "border-t border-[var(--border)] pt-4"}>
       <div className="mb-4 flex items-center justify-between gap-4">
-        <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--text-secondary)]">
+        <p className="band-label flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--text-secondary)]">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--text-primary)] opacity-70" />
           {label}
         </p>
@@ -171,7 +171,14 @@ function Frame({
           </p>
         )}
       </div>
-      <div className="relative aspect-video w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+      {/* data-surface="light": the frame keeps the light tokens wherever it
+          sits. On a forest band the white film reads as a lit screen, and its
+          Pause / Sound chips sit on the video, not on the band, so they keep
+          today's light-page colours. */}
+      <div
+        data-surface="light"
+        className="relative aspect-video w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]"
+      >
         {children}
       </div>
     </div>

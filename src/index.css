@@ -50,13 +50,28 @@
      ═══════════════════════════════════════════════════════════════════════ */
   :root,
   .dark {
-    --background: #FFFFFF;
-    --surface: #FFFFFF;
-    --foreground: #0A0A0A;
+    /* The 12 Dec 2026 design guide: pale, softly green-tinted neutrals and
+       a deep forest green carry the page; the bright yellow-green
+       (--highlight) is for emphasis only, and only ever as a fill under
+       forest-green ink or as ink on forest green (it is 1.08:1 on the page).
+       Contrast on --background: primary 11.86, secondary 5.46, muted 5.21. */
+    --background: #EDF3EB;
+    --surface: #F6F8F2;
+    --foreground: #19342D;
+    --muted-surface: #E3EBE2;
+    --highlight: #E9F078;
 
-    --text-primary: #0A0A0A;
-    --text-secondary: #6B6B6B;
-    --text-muted: #767676;
+    /* Two inks that never flip. --text-primary means "text on this surface"
+       and turns light inside a forest band (W43, [data-surface="forest"] at
+       the end of this file); these mean the colour itself, for the places
+       that need forest ink or a light ground whatever surface they sit on:
+       forest ink on the yellow-green, the always-forest workflow panel. */
+    --ink: #19342D;
+    --paper: #EDF3EB;
+
+    --text-primary: #19342D;
+    --text-secondary: #506660;
+    --text-muted: #55695F;
 
     /* The duotone is gone. The site is black ink on white paper and nothing
        carries a hue.
@@ -67,25 +82,25 @@
        another slice's files, and a deleted var() would have silently resolved
        to nothing. --accent is now simply emphasis, and the weight of the ink
        is the only thing it varies. */
-    --accent: #0A0A0A;
-    --accent-light: #6B6B6B;
-    --accent-surface: rgba(10, 10, 10, 0.05);
+    --accent: #19342D;
+    --accent-light: #506660;
+    --accent-surface: rgba(25, 52, 45, 0.06);
 
-    --border: rgba(10, 10, 10, 0.10);
-    --border-strong: rgba(10, 10, 10, 0.16);
+    --border: #C8D6CD;
+    --border-strong: #B2C4B9;
 
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-border: rgba(10, 10, 10, 0.08);
+    --glass-bg: rgba(237, 243, 235, 0.72);
+    --glass-border: rgba(25, 52, 45, 0.10);
     --glass-blur: 40px;
-    --glass-shadow: 0 8px 32px rgba(10, 10, 10, 0.06);
-    --glass-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --glass-shadow: 0 8px 32px rgba(25, 52, 45, 0.07);
+    --glass-inset-highlight: inset 0 1px 0 rgba(246, 248, 242, 0.9);
 
     /* Neomorphism on white has nowhere to go darker than a light grey before
        it starts looking like a bruise, so the pair is kept very close
        together and the effect stays a suggestion rather than a shape. */
-    --neo-shadow-dark: #ECECEC;
-    --neo-shadow-light: #FFFFFF;
-    --neo-bg: #FFFFFF;
+    --neo-shadow-dark: #E3EBE2;
+    --neo-shadow-light: #F6F8F2;
+    --neo-bg: #EDF3EB;
 
     /* --gradient-accent, --gradient-text and --gradient-surface used to sit
        here. All three are deleted rather than neutralised: a gradient token is
@@ -93,9 +108,9 @@
        this site are structural fades to transparent, which belong to the
        element doing the fading and not to a shared token. */
 
-    --radius: 0.875rem;
-    --radius-lg: 1.5rem;
-    --radius-xl: 2rem;
+    --radius: 0.35rem;
+    --radius-lg: 0.35rem;
+    --radius-xl: 0.35rem;
 
     /* The page-wide lights existed to give a black ground something to do.
        On white they can only tint the paper, and the paper is the point, so
@@ -121,16 +136,16 @@
 
        Deliberately HSL triplets rather than hex, because `hsl(var(--x))` in
        the Tailwind config only parses if the variable is bare channel values. */
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 4%;
-    --primary: 0 0% 4%;
-    --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 42%;
+    --popover: 80 30% 96%;
+    --popover-foreground: 164 35% 15%;
+    --primary: 164 35% 15%;
+    --primary-foreground: 105 26% 94%;
+    --secondary: 113 18% 90%;
+    --muted: 113 18% 90%;
+    --muted-foreground: 162 12% 36%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --ring: 0 0% 4%;
+    --ring: 164 35% 15%;
 
     /* ── Hero tokens ──────────────────────────────────────────────────────
        These used to live only inside [data-hero-dark]. The hero is no longer
@@ -138,14 +153,14 @@
        to the shared palette. The warm/cool pair that used to be a duotone is
        now just two steps of grey, so the orb and the rails are modelled in
        value instead of in hue. */
-    --hero-bg: #FFFFFF;
-    --hero-ink: #0A0A0A;
-    --hero-dim: #6B6B6B;
-    --hero-faint: #9A9A9A;
-    --hero-line: rgba(10, 10, 10, 0.10);
-    --hero-accent: #0A0A0A;
-    --hero-cool: #6B6B6B;
-    --hero-highlight: #9A9A9A;
+    --hero-bg: #EDF3EB;
+    --hero-ink: #19342D;
+    --hero-dim: #506660;
+    --hero-faint: #7A8C84;
+    --hero-line: rgba(25, 52, 45, 0.14);
+    --hero-accent: #19342D;
+    --hero-cool: #506660;
+    --hero-highlight: #7A8C84;
 
     /* ── Directory tokens ─────────────────────────────────────────────────
        Same move: hoisted out of [data-dir-dark] and re-pointed at the light
@@ -155,13 +170,13 @@
        LIVE label, and in FlowView the automated steps stay legible against
        the unautomated ones as ink against --dir-faint rather than as orange
        against grey. */
-    --dir-bg: #FFFFFF;
-    --dir-ink: #0A0A0A;
-    --dir-dim: #6B6B6B;
-    --dir-faint: #767676;
-    --dir-line: rgba(10, 10, 10, 0.10);
-    --dir-line-strong: rgba(10, 10, 10, 0.16);
-    --dir-live: #0A0A0A;
+    --dir-bg: #EDF3EB;
+    --dir-ink: #19342D;
+    --dir-dim: #506660;
+    --dir-faint: #55695F;
+    --dir-line: rgba(25, 52, 45, 0.14);
+    --dir-line-strong: rgba(25, 52, 45, 0.22);
+    --dir-live: #19342D;
   }
 }
 
@@ -171,7 +186,7 @@
   }
 
   body {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     background: var(--background);
     color: var(--text-primary);
     min-height: 100vh;
@@ -201,7 +216,7 @@
      same stack as `font-sans`. Bold at -0.02em was an Instrument Sans setting;
      Helvetica at those values reads as a heavy, closed-up block. */
   .display-font {
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
     font-weight: 500;
     letter-spacing: -0.015em;
   }
@@ -268,7 +283,7 @@
   /* ─── Neomorphic Button ─── */
   .neo-button {
     background: var(--neo-bg);
-    border-radius: 50px;
+    border-radius: 0.35rem;
     box-shadow:
       4px 4px 8px var(--neo-shadow-dark),
       -4px -4px 8px var(--neo-shadow-light);
@@ -287,13 +302,13 @@
   .mini-morph {
     background: var(--surface);
     border: 0.5px solid var(--border);
-    box-shadow: 0 2px 8px rgba(10, 10, 10, 0.05);
+    box-shadow: 0 2px 8px rgba(25, 52, 45, 0.06);
     border-radius: var(--radius);
     transition: all 0.3s ease;
   }
 
   .mini-morph:hover {
-    box-shadow: 0 4px 16px rgba(10, 10, 10, 0.08);
+    box-shadow: 0 4px 16px rgba(25, 52, 45, 0.09);
     transform: translateY(-1px);
   }
 
@@ -311,7 +326,7 @@
   .btn-primary {
     background: var(--text-primary);
     border: none;
-    border-radius: 50px;
+    border-radius: 0.35rem;
     @apply px-8 py-3 font-semibold transition-all duration-300;
     color: var(--background);
   }
@@ -320,7 +335,7 @@
     transform: translateY(-2px);
     /* Was a blue glow that belonged to no token and to no ground. On white a
        lift reads better as a shadow of the ink than as a coloured halo. */
-    box-shadow: 0 12px 32px rgba(10, 10, 10, 0.12);
+    box-shadow: 0 12px 32px rgba(25, 52, 45, 0.12);
   }
 
   .btn-glass {
@@ -328,7 +343,7 @@
     background: var(--glass-bg);
     backdrop-filter: blur(20px);
     border: 1px solid var(--border);
-    border-radius: 50px;
+    border-radius: 0.35rem;
     color: var(--text-primary);
   }
 
@@ -585,6 +600,8 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* The brand duotone, defined inline in HeroBrain.tsx. */
+  filter: url(#brain-duotone);
 }
 
 /* Tailwind's preflight caps every img at max-width: 100%. `cover` keeps the
@@ -790,23 +807,23 @@ html:not(.js) [data-reveal] {
    ══════════════════════════════════════════════════════════════════════════ */
 
 [data-dir-dark] {
-  --dir-bg: #FFFFFF;
-  --dir-ink: #0A0A0A;
-  --dir-dim: #6B6B6B;
-  --dir-faint: #767676;
-  --dir-line: rgba(10, 10, 10, 0.10);
-  --dir-line-strong: rgba(10, 10, 10, 0.16);
+  --dir-bg: #EDF3EB;
+  --dir-ink: #19342D;
+  --dir-dim: #506660;
+  --dir-faint: #55695F;
+  --dir-line: rgba(25, 52, 45, 0.14);
+  --dir-line-strong: rgba(25, 52, 45, 0.22);
   /* No longer an accent at all. Ink, like everything else: the status dot
      reads from its pulse and its mono label rather than from a hue, and
      FlowView's automated steps read as ink against --dir-faint. */
-  --dir-live: #0A0A0A;
+  --dir-live: #19342D;
 
   /* Shared tokens, re-asserted rather than re-pointed. */
-  --background: #FFFFFF;
-  --text-primary: #0A0A0A;
-  --text-secondary: #6B6B6B;
-  --border: rgba(10, 10, 10, 0.10);
-  --border-strong: rgba(10, 10, 10, 0.16);
+  --background: #EDF3EB;
+  --text-primary: #19342D;
+  --text-secondary: #506660;
+  --border: #C8D6CD;
+  --border-strong: #B2C4B9;
 
   background: var(--dir-bg);
   color: var(--dir-ink);
@@ -957,11 +974,11 @@ html:not(.js) [data-reveal] {
 @media (prefers-contrast: more) {
   :root,
   .dark {
-    --text-secondary: #4A4A4A;
-    --text-muted: #5E5E5E;
-    --border: rgba(10, 10, 10, 0.32);
-    --border-strong: rgba(10, 10, 10, 0.55);
-    --accent-surface: rgba(10, 10, 10, 0.12);
+    --text-secondary: #3B5149;
+    --text-muted: #445A51;
+    --border: rgba(25, 52, 45, 0.36);
+    --border-strong: rgba(25, 52, 45, 0.58);
+    --accent-surface: rgba(25, 52, 45, 0.12);
   }
 
   /* Same reasoning as the block above: a frosted bar is a low-contrast bar,
@@ -1029,16 +1046,16 @@ html:not(.js) [data-reveal] {
 :root {
   /* Sampled off the reference. Every grey in it is cool (blue above red),
      which is most of why it reads as one system with the cobalt. */
-  --cb-ink: #0A0A0C;
+  --cb-ink: #19342D;
   /* The strip's grey figures. The reference
      sets them lighter still (#878A9C to #9395A6, 2.96 to 3.42:1), which fails
      AA for 11px text. So: match the reference's weight (500) but hold the
      colour at the lightest value of the same hue that passes
      4.5:1 on white. This is it, 4.59:1. */
-  --cb-muted: #727489;
+  --cb-muted: #55695F;
   /* Dark mono at weight 500 ([ 08 DEPARTMENTS ]): a step off pure ink so the
      heavier stem holds the reference's tone. 16.1:1. */
-  --cb-ink-500: #202124;
+  --cb-ink-500: #1F3B33;
 
   /* One reference pixel. --vw is the layout width WITHOUT a classic scrollbar,
      published by Hero.tsx; 100vw would include it and push the flush-right
@@ -1055,7 +1072,7 @@ html:not(.js) [data-reveal] {
 .cb-hero {
   position: relative;
   overflow-x: clip;
-  background: #FFFFFF;
+  background: var(--background);
   color: var(--cb-ink);
 }
 
@@ -1122,9 +1139,9 @@ html:not(.js) [data-reveal] {
    each, a mono number, a bold tracked name and the role in regular dark
    grey. No accent colour. */
 .zo-root {
-  --zo-ink: #000000;
-  --zo-muted: #2C2E33;
-  --zo-navy: #0A1330;
+  --zo-ink: #19342D;
+  --zo-muted: #2E4A41;
+  --zo-navy: #19342D;
   position: absolute;
   inset: 0;
 }
@@ -1174,7 +1191,7 @@ html:not(.js) [data-reveal] {
   width: 19px;
   height: 19px;
   border-radius: 50%;
-  background: #FFFFFF;
+  background: var(--background);
   box-shadow: inset 0 0 0 1.2px var(--zo-navy);
 }
 .zo-dot::after {
@@ -1303,10 +1320,17 @@ html:not(.js) [data-reveal] {
   }
   .cb-h1-lead,
   .cb-h1-tail { font-weight: 700; }
+  /* A text-clipped background paints only inside the tail's box, and at this
+     tight leading its last line's descenders (the g of "intelligence") hang
+     ~0.1em below it. The padding extends the painted box under them; the
+     equal negative margin keeps every box (the h1, everything below) where
+     it was. The gradient runs across, so the extra height does not change it. */
   .cb-h1-tail {
-    background: linear-gradient(90deg, #8E8D91, #57565B);
+    background: linear-gradient(90deg, #6E847A, #3B5149);
     background-clip: text;
     color: transparent;
+    padding-bottom: 0.25em;
+    margin-bottom: -0.25em;
   }
   /* Scoped to the column so they out-rank main's responsive classes, which
      Tailwind emits at the end of the sheet. */
@@ -1436,7 +1460,7 @@ html:not(.js) [data-reveal] {
 }
 
 /* Phones: the strip's figures become a small spec list, one per line, so no
-   dot is ever left hanging at the end of a wrapped line ("127 JOBS OF WORK ·").
+   dot is ever left hanging at the end of a wrapped line ("AUDIT · MAP ·").
    The dots leave the layout but not the text: they are clipped rather than
    removed, so a screen reader and a crawler still get "a · b · c" instead of
    the segments run together. Tablets and desktop keep the one-line strip. */
@@ -1656,4 +1680,673 @@ html:not(.js) [data-reveal] {
   font-size: 2.6cqw;
   margin-left: 0.25cqw;
   margin-bottom: 1.2cqw;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   WORK EXAMPLES AND APPROACH (December 2026 repositioning)
+   The guide's yellow-green is emphasis only. It is 1.08:1 against the page,
+   so it is never text on the page: it is a fill under forest-green ink (the
+   stage tag, a selection) or ink on a forest-green ground.
+   ══════════════════════════════════════════════════════════════════════════ */
+::selection {
+  background: var(--highlight);
+  color: var(--ink);
+}
+
+/* The recorded stage of a piece of work: the one fill on a work row. The
+   guide's softened corner, not a pill, so it reads as a label and never as a
+   second button beside the row's own link. */
+.stage-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.35rem;
+  background: var(--highlight);
+  color: var(--ink);
+  padding: 0.3rem 0.6rem;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.work-row {
+  border-radius: 0.35rem;
+  transition: background-color 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover,
+.work-row:focus-visible {
+  background: var(--surface);
+}
+.work-row:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
+}
+.work-row__arrow {
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.work-row:hover .work-row__arrow,
+.work-row:focus-visible .work-row__arrow {
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-row:hover .work-row__arrow,
+  .work-row:focus-visible .work-row__arrow {
+    transform: none;
+  }
+}
+
+/* The example workflow: three steps on one forest-green panel, the only dark
+   ground on the page above the footer, and the one place the yellow-green is
+   ink. 10.95:1 on #19342d. */
+.workflow-panel {
+  border-radius: 0.35rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.workflow-panel__accent { color: var(--highlight); }
+.workflow-panel__dim { color: rgba(237, 243, 235, 0.72); }
+.workflow-panel__line { border-color: rgba(237, 243, 235, 0.18); }
+
+/* Case-study tables: the catalog's comparisons, set as data rather than as a
+   grid of boxes. Numerals are tabular wherever they appear. */
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.case-table th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-primary);
+  padding: 0 1rem 0.75rem 0;
+  border-bottom: 1px solid var(--border-strong);
+}
+.case-table td {
+  vertical-align: top;
+  color: var(--text-secondary);
+  padding: 0.85rem 1rem 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.case-table td:first-child {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* SOFTENED CORNERS (design guide, 12 Dec 2026: corner radius .35rem, "subtly
+   softened corners rather than pronounced curves"). Every pill on the site is
+   `rounded-full` with horizontal padding: the buttons, the arrow-fill links,
+   the film's chips and the status chips. Dots, icon circles, the logo pill
+   (padded inline, not by class) and the footer's round social marks carry no
+   `px-` class, so they stay round. Unlayered and attribute-qualified, so it
+   outranks Tailwind's `.rounded-full` utility. The footer is left exactly as
+   it was, at the owner's request. */
+.rounded-full[class*="px-"]:not(.site-footer *) {
+  border-radius: 0.35rem;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   SYSTEM DIAGRAM (features/work/SystemDiagram.tsx)
+   Boxes on a grid, lines routed between them in an SVG layer, one marker
+   carrying the work. Four kinds of box, and the kind is the colour:
+     step    the system: card surface, hairline
+     source  in / output out: the page itself, a stronger outline
+     person  where a person decides: the guide's yellow-green
+     record  the record everything writes to: forest green
+   On a phone the grid is transposed (columns become rows).
+   ══════════════════════════════════════════════════════════════════════════ */
+.sd {
+  margin: 0;
+}
+
+.sd__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 56px 36px;
+  align-items: center;
+  padding: 30px 18px 18px;
+}
+
+.sd__item {
+  grid-column: var(--c) / span var(--cs);
+  grid-row: var(--r) / span var(--rs);
+}
+
+@media (max-width: 767px) {
+  .sd__grid {
+    grid-template-columns: repeat(var(--rows), minmax(0, 1fr));
+    gap: 44px 14px;
+    padding: 26px 4px 8px;
+  }
+  .sd__item {
+    grid-column: var(--r) / span var(--rs);
+    grid-row: var(--c) / span var(--cs);
+  }
+}
+
+/* Departments and layers: a quiet band behind their boxes, labelled on its
+   top edge. Behind the lines, which are behind the boxes. */
+.sd__group {
+  position: relative;
+  z-index: 0;
+  align-self: stretch;
+  margin: -16px -14px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 0.35rem;
+  background: color-mix(in srgb, var(--muted-surface) 55%, transparent);
+}
+.sd__group-label {
+  position: absolute;
+  top: -0.7em;
+  left: 12px;
+  padding: 0 6px;
+  background: var(--background);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+@media (max-width: 767px) {
+  .sd__group { margin: -12px -6px; }
+  /* On a phone the grid is transposed and a layer can be one box wide
+     (~100px), narrower than its label: "Team operations layer · prototype"
+     ran off the screen at "Team operatio". The label wraps inside its group
+     instead, anchored by its last line on the dashed edge, so any extra lines
+     grow upward into the grid's top padding and never over a box. */
+  .sd__group-label {
+    top: auto;
+    bottom: calc(100% - 0.7em);
+    right: 6px;
+    width: max-content;
+    max-width: calc(100% - 12px);
+    white-space: normal;
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+}
+
+.sd__edges {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.sd__edges--top { z-index: 3; }
+
+.sd__edge {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1.25;
+  transition: stroke 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke-width 0.3s;
+}
+.sd__edge--feedback { stroke-dasharray: 4 5; }
+.sd__edge.is-lit { stroke: var(--text-primary); stroke-width: 2.4; }
+.sd__edge.is-related { stroke: var(--text-primary); stroke-width: 2.6; }
+
+/* THE DATA ON THE LINES. A stream of round dots over every connection,
+   running from source to target: a dash pattern whose offset is animated by
+   exactly one period, so it loops seamlessly at a constant speed in px
+   whatever the line's length. Negative offset moves the pattern toward the
+   end of the path, which is the arrow.
+     resting line   forest dots, faint, unhurried
+     reached line   yellow-green dots on the dark line, quicker
+     hovered links  the quickest: the box's inputs and outputs, live
+   Runs only while .sd[data-flow] is set (on screen, visible tab, motion
+   allowed). Without it the dots hold still, which still shows direction. */
+.sd__flow {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 11;
+  opacity: 0.4;
+  animation: sd-flow 1.5s linear infinite;
+  animation-play-state: paused;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), stroke 0.3s;
+}
+.sd[data-flow] .sd__flow { animation-play-state: running; }
+.sd__flow.is-lit {
+  stroke: var(--highlight);
+  stroke-width: 2.8;
+  opacity: 1;
+  animation-duration: 0.85s;
+}
+.sd__flow.is-related {
+  stroke: var(--highlight);
+  stroke-width: 3;
+  opacity: 1;
+  animation-duration: 0.6s;
+}
+.sd__flow.is-dim { opacity: 0.12; }
+@keyframes sd-flow {
+  to { stroke-dashoffset: -11.01; }
+}
+.sd__edge.is-dim { opacity: 0.35; }
+.sd__arrow {
+  stroke: var(--text-primary);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The line drawing in behind the marker. */
+.sd__draw {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sd__token { transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1); }
+.sd__token-core {
+  fill: var(--highlight);
+  stroke: var(--text-primary);
+  stroke-width: 1.6;
+}
+.sd__token-halo {
+  fill: var(--highlight);
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+/* Waiting on a person: the halo breathes, slowly, until they decide. */
+.sd__token.is-waiting .sd__token-halo {
+  animation: sd-wait 1.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes sd-wait {
+  0%, 100% { transform: scale(0.75); opacity: 0.5; }
+  50% { transform: scale(1.35); opacity: 0.18; }
+}
+
+.sd__node {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 11px 13px 12px;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.sd__node--source,
+.sd__node--output {
+  background: var(--background);
+  border-color: var(--border-strong);
+}
+.sd__node--person {
+  background: var(--highlight);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ink) 22%, var(--highlight));
+}
+.sd__node--record {
+  align-self: stretch;
+  justify-content: center;
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--background);
+}
+
+.sd__label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.sd__glyph { flex-shrink: 0; }
+.sd__sub {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.sd__node--person .sd__sub { color: color-mix(in srgb, var(--ink) 78%, var(--highlight)); }
+/* The record is the inverse of its ground: a forest box on the light page, a
+   light box on a forest band. So its sub-line is mixed from the two surface
+   tokens rather than written as a light literal: 74% of the ground over the
+   box's own fill gives #B6C1BA on the light page (as before) and #50665E on
+   a forest band (5.4:1 on the light box). */
+.sd__node--record .sd__sub { color: color-mix(in srgb, var(--background) 74%, var(--text-primary)); }
+
+@media (max-width: 767px) {
+  /* 6px sides, not 9: a phone box is ~88px wide and the longest ordinary
+     words ("Reviewer", "Department", "Contractors") set at 72-74px, which
+     only fit by spilling into the padding. 74px of room holds them all. */
+  .sd__node { padding: 8px 6px 9px; }
+  /* On a phone the record turns into a tall pillar (~600px on some cases),
+     the one light box on the band. Centred, its label left ~260px of blank
+     white above it, which read as a missing image. Label at the top. */
+  .sd__node--record { justify-content: flex-start; }
+  .sd__label { font-size: 12.5px; }
+  .sd__sub { font-size: 11px; }
+  /* "Salesperson's" (85px) cannot fit any box and ran out of its own. Only
+     long words may hyphenate (12+ letters, 5 kept each side), so ordinary
+     lines wrap as before; break-word is the last resort where the browser
+     has no hyphenation, and never changes a line that fits. */
+  .sd__label,
+  .sd__sub {
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 5;
+    overflow-wrap: break-word;
+  }
+  /* The label is a flex row (glyph, then text), and a flex item will not
+     shrink below its longest word, so the word pushed the row out of the box
+     instead of breaking. As a grid with a minmax(0, 1fr) text column the text
+     gets the box's width and the rules above can act. Same look. */
+  .sd__label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The person label (icon, then text). As a grid the icon took a column on
+     every line, so "approves" had 58px and was split mid-word ("approve / s",
+     W43 2c R8). As plain flow the icon sits with the first line only and
+     later lines get the box's full width; the 6px matches the desktop gap. */
+  .sd__label:has(> .sd__glyph) {
+    display: block;
+  }
+  .sd__label > .sd__glyph {
+    display: inline-block;
+    vertical-align: -0.1em;
+    margin-right: 6px;
+  }
+}
+
+.sd__node.is-reached { border-color: var(--border-strong); }
+.sd__node--record.is-reached { border-color: var(--text-primary); }
+.sd__node.is-active,
+.sd__node.is-hover {
+  box-shadow: 0 0 0 2px var(--text-primary), 0 10px 24px -10px rgba(25, 52, 45, 0.35);
+}
+.sd__node.is-dim { opacity: 0.45; }
+.sd__node:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 3px; }
+
+/* First view: the boxes arrive column by column, then the lines. Content is
+   visible without script (html.js is set by index.html before paint). */
+/* An animation, not a transition, so the column delay applies to the
+   entrance only and never to the hover states that follow it. */
+.js .sd:not([data-in]) .sd__node { opacity: 0; }
+.js .sd:not([data-in]) .sd__edges { opacity: 0; }
+.js .sd[data-in] .sd__node { animation: sd-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s) backwards; }
+.sd .sd__edges { transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.35s; }
+@keyframes sd-in {
+  from { opacity: 0; transform: translateY(10px); }
+}
+
+/* The readout: where the marker is, what that step does, and the controls. */
+.sd__readout {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  min-height: 8.5rem;
+}
+.sd__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.sd__now {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.sd__detail {
+  margin-top: 6px;
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.sd__controls { display: flex; gap: 8px; flex-shrink: 0; }
+.sd__ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.35rem;
+  color: var(--text-primary);
+  background: var(--background);
+  transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s;
+}
+.sd__ctl:hover { background: var(--text-primary); color: var(--background); }
+.sd__ctl:focus-visible { outline: 2px solid var(--text-primary); outline-offset: 2px; }
+@media (max-width: 767px) {
+  .sd__readout { flex-direction: column-reverse; gap: 16px; min-height: 11rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .sd[data-in] .sd__node { animation-name: sd-in-still; }
+  .sd__node { transition-property: box-shadow, border-color, opacity; }
+  .sd__token.is-waiting .sd__token-halo { animation: none; }
+}
+
+@keyframes sd-in-still {
+  from { opacity: 0; }
+}
+
+/* Legend swatches, keyed to the four kinds. */
+.sd-key { display: inline-block; width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--border-strong); }
+.sd-key--step { background: var(--surface); border-color: var(--border); }
+.sd-key--io { background: var(--background); }
+.sd-key--person { background: var(--highlight); border-color: color-mix(in srgb, var(--ink) 22%, var(--highlight)); }
+.sd-key--record { background: var(--text-primary); border-color: var(--text-primary); }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   FOREST BANDS (W43 direction B, "Alternating", 13 Dec 2026)
+   Light and forest take turns. Forest holds the evidence (the film, the work
+   rows, the example workflow and the pattern, the system drawn); light holds
+   the explanation and the ask. Every page opens and closes light.
+
+   The contract:
+     data-surface="forest"   re-points the theme tokens for everything inside
+                              (it paints nothing, so it can also sit on <nav>)
+     .band-forest             paints the full-bleed ground, hard edges
+     data-surface="light"     inside a band, restores the light tokens (the
+                              film's frame)
+   The navbar sets data-surface="forest" on itself while a .band-forest is
+   under it (Navbar.tsx).
+
+   One ground and three derived tones, and only three:
+     forest  #19342D  the band
+     lifted  #21423A  a box or panel on the band (1.21:1, a surface, never an edge)
+     rule    #36524A  hairlines (1.57:1, decorative, as #C8D6CD is on light)
+     edge    #6F8780  the outline of a control or a clickable box (3.47:1)
+   Text on forest: #EDF3EB 11.86, #BFCDC4 8.12, #A9BAB0 6.58 (on lifted:
+   9.77 / 6.69 / 5.43). Yellow-green #E9F078 as ink: 10.95 on forest, 9.03 on
+   lifted; as a fill under forest ink: 10.95.
+   ══════════════════════════════════════════════════════════════════════════ */
+[data-surface="forest"] {
+  --background: #19342D;
+  --surface: #21423A;
+  --muted-surface: #21423A;
+  --foreground: #EDF3EB;
+
+  --text-primary: #EDF3EB;
+  --text-secondary: #BFCDC4;
+  --text-muted: #A9BAB0;
+
+  --accent: #EDF3EB;
+  --accent-light: #BFCDC4;
+  --accent-surface: rgba(237, 243, 235, 0.06);
+
+  --border: #36524A;
+  --border-strong: #6F8780;
+
+  --glass-bg: rgba(25, 52, 45, 0.72);
+  --glass-border: rgba(237, 243, 235, 0.10);
+
+  /* shadcn triplets behind the Tailwind ring / primary classes. */
+  --ring: 64 80% 71%;
+  --primary: 105 26% 94%;
+  --primary-foreground: 164 35% 15%;
+
+  color: var(--text-primary);
+}
+
+/* The light set, restored inside a band. Same values as :root. */
+[data-surface="light"] {
+  --background: #EDF3EB;
+  --surface: #F6F8F2;
+  --muted-surface: #E3EBE2;
+  --foreground: #19342D;
+
+  --text-primary: #19342D;
+  --text-secondary: #506660;
+  --text-muted: #55695F;
+
+  --accent: #19342D;
+  --accent-light: #506660;
+  --accent-surface: rgba(25, 52, 45, 0.06);
+
+  --border: #C8D6CD;
+  --border-strong: #B2C4B9;
+
+  --glass-bg: rgba(237, 243, 235, 0.72);
+  --glass-border: rgba(25, 52, 45, 0.10);
+
+  --ring: 164 35% 15%;
+  --primary: 164 35% 15%;
+  --primary-foreground: 105 26% 94%;
+
+  color: var(--text-primary);
+}
+
+/* The band's ground. Full bleed, hard edges: forest against light is
+   11.86:1, so the edge itself is the divider. No gradient, no curve. */
+.band-forest {
+  background: var(--background);
+}
+
+/* One small mono label per band, in the yellow-green as ink: wayfinding, not
+   decoration (section-header.tsx, vsl-player.tsx). 10.95:1. */
+[data-surface="forest"] .band-label {
+  color: var(--highlight);
+}
+[data-surface="forest"] .band-label > span {
+  background: var(--highlight);
+  opacity: 1;
+}
+
+/* The example workflow panel is forest on the light page. On a forest band
+   it lifts one step, with an inset rule, so it still reads as a panel; its
+   quiet lines follow the band's tokens. The yellow-green accent stays
+   (9.03:1 on lifted). */
+[data-surface="forest"] .workflow-panel {
+  background: var(--surface);
+  color: var(--text-primary);
+  box-shadow: inset 0 0 0 1px var(--border);
+}
+[data-surface="forest"] .workflow-panel__dim { color: var(--text-secondary); }
+[data-surface="forest"] .workflow-panel__line { border-color: var(--border); }
+
+/* ---- The system diagram on a band ---- */
+/* Step boxes are buttons: lifted vs forest is only 1.21:1, so the edge tone
+   carries the boundary (3.47:1). Source and output sit on the ground. */
+[data-surface="forest"] .sd__node { border-color: var(--border-strong); }
+/* "A person decides" keeps its yellow-green fill and forest ink. */
+[data-surface="forest"] .sd__node--person { border-color: var(--highlight); }
+/* The record inverts: the one light box on the band. */
+[data-surface="forest"] .sd__node--record { border-color: var(--text-primary); }
+[data-surface="forest"] .sd__node.is-active,
+[data-surface="forest"] .sd__node.is-hover {
+  box-shadow: 0 0 0 2px var(--highlight), 0 10px 24px -10px rgba(8, 20, 16, 0.6);
+}
+[data-surface="forest"] .sd__token-core { stroke: var(--ink); }
+[data-surface="forest"] .sd__flow { opacity: 0.5; }
+[data-surface="forest"] .sd__flow.is-lit,
+[data-surface="forest"] .sd__flow.is-related { opacity: 1; }
+[data-surface="forest"] .sd__flow.is-dim { opacity: 0.12; }
+[data-surface="forest"] .sd-key--step { border-color: var(--border-strong); }
+[data-surface="forest"] .sd-key--person { border-color: var(--highlight); }
+
+/* ---- Browser surfaces on a band ---- */
+/* Focus in the yellow-green (10.95:1 on forest, 9.03 on lifted). Selection
+   needs nothing here: it is the yellow-green under --ink everywhere. */
+[data-surface="forest"] :focus-visible { outline-color: var(--highlight); }
+[data-surface="light"] :focus-visible { outline-color: var(--text-primary); }
+
+/* ---- The navbar over a band ----
+   Navbar.tsx sets data-surface="forest" on the <nav> while a band sits under
+   the bar, and the scope above re-points its links (#BFCDC4, active #EDF3EB),
+   its logo pill (forest, light mark, rule edge) and Book a Call (a light pill
+   with forest ink). Nothing here changes size or position.
+
+   The backing goes solid forest, and stays solid through the whole bar
+   (the bar is the top 1/1.4 of the backdrop) before the mask fades it out.
+   The light-page bar is a 58% wash with a mask already falling off at the
+   link line; over a band, text scrolling under the links showed through that
+   and read as sharp text. Solid forest under the links hides it (links stay
+   at 8.12:1, the active one at 11.86:1), and forest on forest is invisible,
+   so the bar still reads as part of the band. */
+nav[data-surface="forest"] .site-nav-backdrop {
+  background: var(--background);
+  mask-image: linear-gradient(
+    rgb(0, 0, 0) 0%,
+    rgb(0, 0, 0) 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* More contrast, on and inside a band. */
+@media (prefers-contrast: more) {
+  [data-surface="forest"] {
+    --text-secondary: #D6E0D9;
+    --text-muted: #C3D0C8;
+    --border: #5A746C;
+    --border-strong: #8FA39B;
+    --accent-surface: rgba(237, 243, 235, 0.12);
+  }
+  [data-surface="light"] {
+    --text-secondary: #3B5149;
+    --text-muted: #445A51;
+    --border: rgba(25, 52, 45, 0.36);
+    --border-strong: rgba(25, 52, 45, 0.58);
+    --accent-surface: rgba(25, 52, 45, 0.12);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   W42 FIXES (approved 13 Dec 2026), the CSS side
+   ══════════════════════════════════════════════════════════════════════════ */
+
+/* The footer and the hero ring's department labels keep the face they had
+   before the 12 Dec font change. Plus Jakarta Sans is the site's face now;
+   these two were asked to stay as they were. The footer's mono labels and
+   the ring's numbers keep Space Mono (their own rules / classes). */
+.site-footer,
+.site-footer .font-sans,
+.site-footer .font-display,
+.zo-root {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* The footer links' focus ring is `rounded-sm`, which is
+   calc(var(--radius) - 8px): 6px when --radius was 14px, nothing since it
+   became .35rem. Restored inside the footer only. */
+.site-footer .rounded-sm {
+  border-radius: 6px;
 }

@@ -106,12 +106,6 @@ export default function MobileCore({ pipeline }: { pipeline: Pipeline | null }) 
                 />
               ))}
             </div>
-            <p
-              className="mt-3 font-mono text-[9px] uppercase"
-              style={{ letterSpacing: "0.24em", color: "var(--dir-faint)" }}
-            >
-              {pipeline.agents.length} agents
-            </p>
           </>
         ) : (
           <>
@@ -130,7 +124,7 @@ export default function MobileCore({ pipeline }: { pipeline: Pipeline | null }) 
               className="mt-3 font-mono text-[9px] uppercase"
               style={{ letterSpacing: "0.24em", color: "var(--dir-faint)" }}
             >
-              {PIPELINES.length} systems · {DIRECTORY_STATS.agents} agents
+              {PIPELINES.length} systems
             </p>
           </>
         )}

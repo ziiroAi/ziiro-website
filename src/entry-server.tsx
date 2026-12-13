@@ -12,7 +12,10 @@ import Terms from "@/pages/Terms";
 import Pricing from "@/pages/Pricing";
 import Mission from "@/pages/Mission";
 import WhoWeAre from "@/pages/WhoWeAre";
-import Products from "@/pages/Products";
+import Approach from "@/pages/Approach";
+import Work from "@/pages/Work";
+import WorkCase from "@/pages/WorkCase";
+import { CASES, workPath } from "@/features/work/entities/cases";
 import Docs from "@/pages/Docs";
 import Careers from "@/pages/Careers";
 import Faq from "@/pages/Faq";
@@ -34,7 +37,10 @@ const routes: Record<string, ComponentType> = {
   "/pricing": Pricing,
   "/mission": Mission,
   "/who-we-are": WhoWeAre,
-  "/products": Products,
+  "/approach": Approach,
+  "/work": Work,
+  // One case study per URL, registered by exact path like the watch pages.
+  ...Object.fromEntries(CASES.map((c) => [workPath(c.slug), WorkCase])),
   "/docs": Docs,
   "/careers": Careers,
   "/faq": Faq,

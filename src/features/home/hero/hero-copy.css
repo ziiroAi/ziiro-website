@@ -4,12 +4,13 @@
    hero's type and layout is index.css's (.cb-*); this takes over only the sizes the longer copy needs, under
    index.css's own two media queries, so both switch layouts together. */
 
-/* Stacked (phones, tablets, portrait windows). "Stop losing customers" is 10.06em wide at this weight (500), so a
-   size of the phone's measure (its 24px gutters: 100vw - 48px) over 10.4 holds it on one line with 3% to spare,
-   down to a 320px phone, and the tail wraps in three short lines under it. Wider, it is index.css's 3.4rem cap,
-   and from a tablet's width the tail breaks after "enquiry" as it does beside the brain. */
+/* Stacked (phones, tablets, portrait windows). The widest line, "for operations, revenue", is about 10.77em at
+   this weight (500), so a size of the phone's measure (its 24px gutters: 100vw - 48px) over 11.15 holds it on one
+   line, and the headline sets in the same three lines as beside the brain ("Technology partner" / "for operations,
+   revenue" / "and intelligence."). Measured at every width from 320 to 1023, at least 3.4% of the line is left
+   spare. Wider, the size is index.css's 3.4rem cap. */
 @media not all and (min-width: 1024px) and (min-aspect-ratio: 1/1) {
-  .cb-hero .cb-h1 { font-size: clamp(1.5rem, calc((100vw - 48px) / 10.4), 3.4rem); }
+  .cb-hero .cb-h1 { font-size: clamp(1.5rem, calc((100vw - 48px) / 11.15), 3.4rem); }
 }
 
 /* Beside the brain. index.css places the brain from the copy's width: its dots 24px clear of a headline as wide as

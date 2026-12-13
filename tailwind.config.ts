@@ -21,8 +21,10 @@ export default {
       // metrically identical, so the line breaks do not move across platforms.
       // Neither needs downloading, which is two render-blocking requests gone.
       fontFamily: {
-        sans: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
-        display: ['"Helvetica Neue"', 'Helvetica', 'Arial', 'sans-serif'],
+        // Plus Jakarta Sans since the 12 Dec 2026 design guide (display and
+        // body both), loaded with the other families in index.html.
+        sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         // Space Mono stays. The uppercase tracked micro-labels are a signature
         // of this site and Helvetica cannot do that job.
         mono: ['Space Mono', 'monospace'],
@@ -98,7 +100,10 @@ export default {
         md: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 8px)",
         xl: "var(--radius-xl)",
-        pill: "50px",
+        // The guide's one corner, .35rem, for every card and panel size.
+        "2xl": "0.35rem",
+        "3xl": "0.35rem",
+        pill: "0.35rem",
       },
       boxShadow: {
         "neo": "8px 8px 16px var(--neo-shadow-dark), -8px -8px 16px var(--neo-shadow-light)",

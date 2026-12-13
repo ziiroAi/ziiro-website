@@ -15,13 +15,43 @@ export const routes = [
     // (shallow clones). Bump only if the git lookup ever stops working.
     fallback: "2026-08-01",
   },
+  // December 2026: /products became the work examples. /products itself is a
+  // client-side redirect to /work now, so it is no longer prerendered.
   {
-    path: "/products",
-    sources: ["src/pages/Products.tsx"],
+    path: "/approach",
+    sources: [
+      "src/pages/Approach.tsx",
+      "src/features/home/sections/Approach.tsx",
+      "src/features/home/directory",
+      "src/features/work/ClosingAsk.tsx",
+    ],
     changefreq: "monthly",
     priority: "0.9",
-    fallback: "2026-07-27",
+    fallback: "2026-12-13",
   },
+  {
+    path: "/work",
+    sources: ["src/pages/Work.tsx", "src/features/work"],
+    changefreq: "monthly",
+    priority: "0.9",
+    fallback: "2026-12-13",
+  },
+  // One case study per URL. The slugs are CASES in
+  // src/features/work/entities/cases.ts; keep the two lists in step.
+  ...[
+    "rebar-detailing-chennai",
+    "interior-design-studio-ncr",
+    "architecture-practice-chandigarh",
+    "marketing-agency-noida",
+    "software-company-noida",
+    "marketing-agency-gurugram",
+  ].map((slug) => ({
+    path: `/work/${slug}`,
+    sources: ["src/pages/WorkCase.tsx", "src/features/work/entities/cases.ts"],
+    changefreq: "monthly",
+    priority: "0.8",
+    fallback: "2026-12-13",
+  })),
   {
     path: "/who-we-are",
     sources: ["src/pages/WhoWeAre.tsx", "src/features/who-we-are", "src/shared/ui/vsl-player.tsx"],

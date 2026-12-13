@@ -194,9 +194,8 @@ export default function EcosystemMap({
           return [
             {
               ...s.node,
-              // A hub's readout says what the system is and what it is made of,
-              // counted off the data rather than asserted.
-              label: `${pipeline.name} · ${pipeline.steps.length} steps · ${pipeline.agents.length} agents`,
+              // W43: the hub's readout names the system; no step or agent count.
+              label: pipeline.name,
             },
             ...s.agents,
             ...s.nodes,
@@ -687,7 +686,7 @@ export default function EcosystemMap({
                   role="button"
                   tabIndex={0}
                   aria-pressed={open}
-                  aria-label={`${pipeline.name}. ${pipeline.steps.length} steps, ${pipeline.agents.length} agents.`}
+                  aria-label={pipeline.name}
                   className="cursor-pointer"
                   onClick={() => select(system.pipelineId)}
                   onKeyDown={activate(() => select(system.pipelineId))}

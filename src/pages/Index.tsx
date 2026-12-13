@@ -1,14 +1,22 @@
 import SEO from "@/shared/components/SEO";
 import Hero from "@/features/home/hero/Hero";
 import BrandFilm from "@/features/home/sections/BrandFilm";
-import SystemDirectory from "@/features/home/directory/SystemDirectory";
-import FinalCta from "@/features/home/sections/FinalCta";
+import Approach from "@/features/home/sections/Approach";
+import WorkExamples from "@/features/home/sections/WorkExamples";
 import DotArtSection from "@/features/home/sections/DotArtSection";
 import { ToolMarquee } from "@/features/home/tool-marquee/ToolMarquee";
-import ScrollScene, { SectionSeam } from "@/shared/motion/ScrollScene";
+import ScrollScene from "@/shared/motion/ScrollScene";
 
 /**
  * One continuous story, not a stack of sections.
+ *
+ * DECEMBER 2026 REPOSITIONING. The page now runs Hero → tools → film →
+ * Approach (#approach) → Work examples (#work) → the dot-art ending, whose ask
+ * is "Talk through what could work better." The departments map
+ * (SystemDirectory) moved to /approach, and FinalCta's hourly-session panel
+ * left the page: the closing ask over the sphere is the page's one ask. Both
+ * components are kept in the tree. The notes below describe the page before
+ * that change and are kept for their reasoning about the scroll scenes.
  *
  * Continuity is carried by the content itself rather than by a background
  * effect: every block below the hero is scrub-linked to scroll via
@@ -55,7 +63,16 @@ import ScrollScene, { SectionSeam } from "@/shared/motion/ScrollScene";
  * The **dot-art world** runs after the ask, as the closing note. It owns its
  * own scroll and its own visual language, so it is left alone entirely.
  *
- * The joins are SectionSeam rather than `border-t`. A hairline says these are
+ * FOREST BANDS (W43 direction B, 13 Dec 2026). Light and forest take turns:
+ * hero L, tools L, FILM F, Approach L, WORK F, dot-sphere ending L. A band is
+ * painted on a div OUTSIDE its ScrollScene (data-surface="forest" re-points
+ * the tokens, .band-forest paints the ground; index.css, FOREST BANDS), so
+ * the content still fades and rises but always over a steady green. Inside
+ * the wrapper the ground would fade with it and read grey-green. The one
+ * SectionSeam the page had sat between Approach and Work; the band's edge
+ * divides there now, so it is gone.
+ *
+ * The joins were SectionSeam rather than `border-t`. A hairline says these are
  * two separate documents; the seam is a soft band of the page's own light that
  * brightens as it crosses the middle of the screen, so a boundary reads as
  * something you pass through.
@@ -64,8 +81,8 @@ export default function Home() {
   return (
     <div className="relative">
       <SEO
-        title="AI That Earns Its Cost: Diagnose, Build, Optimize"
-        description="The order is the product: measure what an operation costs, price what fixing it is worth, then build only what that math supports."
+        title="Technology Partner for Operations, Revenue and Intelligence"
+        description="ziiro helps businesses operate smarter, sell better and market more effectively through practical AI-powered systems."
         canonical="/"
       />
 
@@ -80,17 +97,26 @@ export default function Home() {
             nothing in it is worked with, so it recedes as the film arrives. No
             seam on either side, because the hero's strip already closes the
             hero and the film opens on its own hairline. */}
-        <ScrollScene rise={20}>
+        {/* W43 2c: bottom padding is the light air above the film band. The
+            film's own top padding used to give it, but it is painted forest
+            now, so the logos sat 5px above the green edge. Same gap the band
+            takes on /approach (mt-14 md:mt-20). */}
+        <ScrollScene rise={20} className="pb-14 md:pb-20">
           <ToolMarquee />
         </ScrollScene>
 
         {/* The film, after the hero and the tool strip. `hold` so it
             arrives on the house curve but never dims: a video that fades out
             while the reader is watching it is the same hostility FinalCta
-            avoids for the same reason. */}
-        <ScrollScene rise={20} hold>
-          <BrandFilm />
-        </ScrollScene>
+            avoids for the same reason. `fade={false}` (W43 2c): it still
+            rises, but a half-faded white frame over the forest band read as a
+            grey card on a phone, where the whole film is on screen while it
+            fades in. */}
+        <div data-surface="forest" className="band-forest">
+          <ScrollScene rise={20} hold fade={false}>
+            <BrandFilm />
+          </ScrollScene>
+        </div>
 
         {/* No seam between these two: the directory runs on the same near-black
             field as the hero, so the page opens as one dark block and a join
@@ -99,8 +125,12 @@ export default function Home() {
             object, and travel that reads as arrival on a paragraph reads as
             the diagram sliding. It leaves on the same decisive curve as
             everything else, so the hero's dark field hands over cleanly. */}
-        <ScrollScene rise={20}>
-          <SystemDirectory />
+        {/* `hold` since W43: the workflow panel inside it is the page's
+            forest preview, and Approach's exit dim was on exactly while the
+            panel was on screen, so it read grey-green (#3C534C at 0.84), not
+            forest. Held, it arrives and stays at full strength. */}
+        <ScrollScene rise={30} hold>
+          <Approach />
         </ScrollScene>
 
         {/* The page's only seam. It used to open HowItWorks, with a second one
@@ -111,10 +141,14 @@ export default function Home() {
             seams here would be the doubled spacing the removal was meant to
             avoid; none would run the diagram into the ask with no boundary at
             all. */}
-        <SectionSeam />
-        <ScrollScene rise={30} hold>
-          <FinalCta />
-        </ScrollScene>
+        {/* No seam here any more (W43): the forest band's edge divides. */}
+        {/* `hold`: the work list is worked with (every row is a link), so it
+            arrives and never dims, the same courtesy FinalCta had. */}
+        <div data-surface="forest" className="band-forest">
+          <ScrollScene rise={30} hold>
+            <WorkExamples />
+          </ScrollScene>
+        </div>
       </div>
 
       <DotArtSection />

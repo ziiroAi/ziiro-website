@@ -69,6 +69,10 @@ export default function ScrollScene({
    *  a reader might still be interacting with as it leaves — a form, an open
    *  panel, a calculator. Dimming those is hostile. */
   hold = false,
+  /** Scrub opacity at all. Off, the block still rises but is always at full
+   *  strength. For a light object on a forest band (the film): a half-faded
+   *  white frame over forest reads as a grey, disabled card. */
+  fade = true,
 }: {
   children: ReactNode;
   className?: string;
@@ -78,6 +82,7 @@ export default function ScrollScene({
    *  it only for a block that has to stay legible behind whatever follows. */
   exitTo?: number;
   hold?: boolean;
+  fade?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -126,7 +131,7 @@ export default function ScrollScene({
       const exit = hold ? 1 : 1 - (1 - smooth(leaving)) * past;
 
       const e = smooth(enter);
-      const opacity = e * (exitTo + (1 - exitTo) * exit);
+      const opacity = fade ? e * (exitTo + (1 - exitTo) * exit) : 1;
       const y = (1 - e) * rise;
 
       el.style.opacity = opacity.toFixed(3);
@@ -145,7 +150,7 @@ export default function ScrollScene({
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [rise, exitTo, hold]);
+  }, [rise, exitTo, hold, fade]);
 
   return (
     <div

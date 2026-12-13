@@ -7,7 +7,8 @@ import SplitHeadline from "@/shared/components/SplitHeadline";
 import { CSS_EASE, DURATION, EASE_OUT_EXPO, MS, STAGGER, TRAVEL } from "@/shared/motion/tokens";
 
 /**
- * Contact: general communication with Ziiro, and nothing else.
+ * Contact: the main enquiry page. The site's main ask ("Talk through a
+ * workflow") lands here, and general communication with Ziiro still does.
  *
  * WHAT THIS PAGE IS NOT, because it used to be all of it. Until this rewrite
  * /contact was the booking page: a regional hourly rate, a Calendly button, a
@@ -250,7 +251,7 @@ const Contact = () => {
     <div ref={rootRef} className="relative" style={{ zIndex: 1 }}>
       <SEO
         title="Contact Ziiro"
-        description="Ask a question, propose a partnership, or send us something to look at. We usually reply within 24 hours. To explore working together, book a call instead."
+        description="Tell us how a workflow runs today and what could work better. Questions and partnership ideas are welcome too. We usually reply within 24 hours. Prefer to talk it through live? Book a session."
         canonical="/contact"
       />
 
@@ -287,7 +288,7 @@ const Contact = () => {
             className="mt-6 max-w-xl leading-relaxed text-[var(--text-secondary)]"
             style={{ opacity: 0 }}
           >
-            Have a question, partnership idea, or something you want us to look at?
+            Tell us how a workflow runs today and what could work better. Questions and partnership ideas are welcome too.
           </p>
         </header>
 
@@ -501,11 +502,12 @@ const Contact = () => {
               Usually within 24 hours
             </p>
 
-            {/* The one pointer to the other page. Someone who wants a session
-                rather than an answer should not be filling in this form, and
-                this is the only place the two pages touch. */}
+            {/* The one pointer to the other page, and the secondary option:
+                the form is the main ask, booking a session is for someone who
+                would rather talk it through live. This is the only place the
+                two pages touch. */}
             <p className="mt-12 border-t border-[var(--border)] pt-8 text-sm leading-relaxed text-[var(--text-secondary)]">
-              Looking to explore working together?{" "}
+              Prefer to talk it through live?{" "}
               <Link
                 to="/book-a-call"
                 className="border-b border-[var(--border-strong)] pb-0.5 text-[var(--text-primary)] hover:border-[var(--text-primary)]"
@@ -515,9 +517,9 @@ const Contact = () => {
                   transitionTimingFunction: CSS_EASE.out,
                 }}
               >
-                Book a call
-              </Link>{" "}
-              instead.
+                Book a session
+              </Link>
+              .
             </p>
           </aside>
         </div>

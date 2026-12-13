@@ -98,12 +98,12 @@ export default function ScrollIndicator() {
     // cruises and decelerates, which is what a long deliberate travel should
     // feel like. The duration scales with the distance for the same reason: a
     // fixed duration makes a short hop sluggish and a long one frantic.
-    const target = document.querySelector("#systems");
+    const target = document.querySelector("#approach");
     const distance = target
       ? Math.abs(target.getBoundingClientRect().top)
       : window.innerHeight;
 
-    scrollTo("#systems", {
+    scrollTo("#approach", {
       offset: headerOffset(),
       duration: Math.min(1.7, 0.7 + distance / 2600),
       easing: easeInOutCubic,
@@ -113,7 +113,7 @@ export default function ScrollIndicator() {
   return (
     <a
       data-hero-scroll
-      href="#systems"
+      href="#approach"
       onClick={onActivate}
       tabIndex={idle ? -1 : undefined}
       aria-hidden={idle || undefined}

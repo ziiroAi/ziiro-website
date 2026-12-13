@@ -1,15 +1,14 @@
 # Ziiro AI
 
-> Ziiro AI works in three stages for startups, solo founders and founder-led
-> teams: Diagnose maps how the business actually runs and prices the
-> opportunity, Build ships agents into the operation, and Optimize keeps them
-> measured and tuned. We only build technology when the numbers prove it's
-> worth it, and every engagement ships a working, measured system, not a
-> slide deck.
+> Ziiro is a technology partner for operations, revenue and intelligence. We
+> help businesses operate smarter, sell better and market more effectively
+> through practical AI-powered systems.
 
-The order is the product: understand the business, find the bottlenecks,
-quantify the ROI, then build only what the numbers justify. We turn down work
-when the math doesn't support it.
+Every piece of work follows the same four steps: audit how the business
+really works, map it department by department, design one system that gives
+each department a clear job and a clean handoff, and keep control with
+people: the system does the repeated work and reports what it did, and people
+approve whatever matters.
 
 ## Full content in one fetch
 
@@ -18,15 +17,24 @@ when the math doesn't support it.
   cannot drift from the site. Fetch this instead of crawling the pages individually.
 
 ## Start here
-- [Ziiro AI](https://ziiroai.com): AI that has to pay for itself. The agent directory behind the work — the jobs, agents and departments we actually run — and the ask: an hourly consultation.
-- [Book a Call](https://ziiroai.com/book-a-call): The conversion page, and the only one that explains what happens IN the strategy session. A paid hourly session with a one hour minimum, booked through Calendly. Bring the work that consumes time, creates bottlenecks or feels unnecessarily manual, and leave with three things: priority opportunities where AI or automation may create the most leverage, rough ROI and effort sizing as an initial view of value against complexity, and one recommended next move. Contact is the separate quiet page for general inquiries, partnerships, press and questions before booking.
-- [Contact](https://ziiroai.com/contact): The quiet page for anything that is not a booking: a question, a partnership idea, or something you want us to look at. A message form with a reason field covering project inquiry, partnership, existing client, press and media, general question and other, plus the direct address, contact@ziiroai.com, and a usual reply inside 24 hours. Booking a session happens on Book a Call instead.
+- [Ziiro AI](https://ziiroai.com): Technology partner for operations, revenue and intelligence: we help businesses operate smarter, sell better and market more effectively through practical AI-powered systems. A short version of the approach (audit the work, map departments and handoffs, design and build the system), an example enquiry follow-up workflow, six anonymous work examples, and the ask: talk through what could work better.
+- [Approach](https://ziiroai.com/approach): How Ziiro works end to end: audit, map, system, control; an example workflow; the pattern across the work (the leak is rarely where the owner first looks, a system is departments with one job each, people keep the decisions that matter); and the map of departments.
+- [Work examples](https://ziiroai.com/work): Six anonymous examples from the December 2026 catalog, each at its recorded stage (audit, system design, build or prototype). System designs and prototypes are described as design work, not as delivered results.
+- [Book a Call](https://ziiroai.com/book-a-call): The secondary option, for someone who would rather talk it through live, and the only page that explains what happens IN the strategy session. A paid hourly session with a one hour minimum, booked through Calendly. Bring the work that consumes time, creates bottlenecks or feels unnecessarily manual, and leave with three things: priority opportunities where AI or automation may create the most leverage, rough ROI and effort sizing as an initial view of value against complexity, and one recommended next move. Contact is the main enquiry page.
+- [Contact](https://ziiroai.com/contact): The main enquiry page: describe how a workflow runs today and what could work better, or send a question or a partnership idea. A message form with a reason field covering project inquiry, partnership, existing client, press and media, general question and other, plus the direct address, contact@ziiroai.com, and a usual reply inside 24 hours. To talk it through live, book a session on Book a Call.
 
 ## Watch
 - [How Ziiro works, in full](https://ziiroai.com/watch/how-ziiro-works): An eight-minute screen-share walkthrough of the whole business in the order you'd actually ask about it: what we do and what we deliberately don't, how an engagement runs start to finish, what you invest and how scope gets set, and where your data goes and who can see it.
 
+## Work examples
+- [Rebar detailing, Chennai: one project platform](https://ziiroai.com/work/rebar-detailing-chennai): Audit and build. Drawings, submissions and bar lists moved through spreadsheets and email; one platform built to carry setup, production with five recorded reviews, delivery and a client portal on one project record.
+- [Interior design studio, NCR: website and private Business Brain portal](https://ziiroai.com/work/interior-design-studio-ncr): Audit and build. The owner ran every site, payment and contractor from her own phone; a private portal for sites, payments, contractors, suppliers, client views and two assistants.
+- [Architecture practice, Chandigarh region: lead engine and delivery record](https://ziiroai.com/work/architecture-practice-chandigarh): Audit and system design. Every enquiry became a phone call and the best clients came by chance; a designed lead engine in front of the practice with a delivery record behind it.
+- [Marketing agency, Noida: four-department ad-to-meeting system](https://ziiroai.com/work/marketing-agency-noida): System design. Hot leads went cold before anyone called them; a designed pipeline across Marketing, Intelligence, Sales and Back Office.
+- [Software company, Noida: Business Brain for a whole company](https://ziiroai.com/work/software-company-noida): System design. What the company knew lived in chats and in people's heads; one structured company record with department agents working from it.
+- [Marketing agency, Gurugram: four-department growth system](https://ziiroai.com/work/marketing-agency-gurugram): Audit, system design and prototype. Leads and new clients had no single owner and work inside the team could not be seen; a growth system designed alongside a team operations prototype shown to the owner.
+
 ## What we do
-- [Products](https://ziiroai.com/products): What gets built, in three stages, and everything we make sits in one of them. Diagnose (operations map, KPI baselines, ROI models, role diagnostics, build roadmap; you leave with a roadmap and a spec, whether or not we build it). Build (workflow agents, research and enrichment, routing and follow-up, stack integration, dashboards and controls; you leave with a running system, the access to it and its documentation). Optimize (outcome tracking, test loops, auto-tuned campaigns, learning reports; you leave with a measurement cycle running on a cadence you agreed to).
 - [Docs](https://ziiroai.com/docs): The technical and methodological reference, in seven sections: Getting started, Engagement lifecycle (consult, diagnose, build, optimize), Diagnose methodology phase by phase with the frameworks and checklists used in each, Implementation, Technical architecture, Data and ownership, and FAQs. Written for someone who already understands what Ziiro does and now wants the detail.
 - [Pricing](https://ziiroai.com/pricing): One published rate for the hour, then a scope. The consultation is billed hourly with a one hour minimum; project work is quoted after it, one stage at a time, and there is no fixed project pricing and no menu. Diagnose (typical span 1 to 3 weeks), Build (4 to 12 weeks), Optimize (runs in cycles, not to a finish date).
 

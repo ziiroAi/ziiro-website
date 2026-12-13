@@ -17,33 +17,14 @@
  * wrapped line rather than a pill (Hero.tsx): two lines beside the brain on
  * most desktops, three on a phone.
  */
-export const EYEBROW =
-  "A business revenue and operations improvement partner that uses AI to implement the improvements";
+export const EYEBROW = "Business improvement";
 
-/**
- * The headline: one sentence in two tones of one sans family. Joined by
- * HEADLINE_LINE_GAP (Hero.tsx), the two halves are the brief's headline
- * exactly: "Stop losing customers between the first enquiry and the final
- * sale."
- *
- * The lead, the loss, sits in --text-primary; the tail, where it happens,
- * drops to --text-secondary, so the sentence turns once and resolves. The
- * split is after "customers" for that reason and for a practical one: "Stop
- * losing customers" is a run that can hold a single line both beside the
- * brain and on a 320px phone, and hero-copy.css sizes the headline so that it
- * does. The tail then breaks after "enquiry" on desktop and tablets (three
- * lines in all) and into three short lines on a phone, never leaving a word on
- * its own.
- */
-export const HEADLINE_LEAD = "Stop losing customers";
-export const HEADLINE_TAIL = "between the first enquiry and the final sale.";
+/** The headline: lead "Technology partner" in ink, tail "for operations, revenue and intelligence." in grey, set in three lines at every width (hero-copy.css). */
+export const HEADLINE_LEAD = "Technology partner";
+export const HEADLINE_TAIL = "for operations, revenue and intelligence.";
 
-/**
- * The brief's subheadline: what Ziiro does about the headline's loss, in the
- * order it happens, the gaps found first and the systems built after. "Help
- * recover" is the owner's hedge and stays: the hero promises no figure.
- */
+/** Div's hero sentence (14 Dec 2026), word for word, as plain text; Hero.tsx keeps "AI-powered" whole with a nowrap span. */
 export const SUPPORT =
-  "Ziiro identifies the gaps in your sales and operations, then builds AI-powered systems to help recover missed opportunities, improve conversions and give you time back.";
+  "We help businesses operate smarter, sell better and market more effectively through practical AI-powered systems.";
 
-export const TRUST = "Hourly consultation · No pitch · You keep the roadmap";
+export const TRUST = "Strategy sessions · Workflow mapping · Tailored AI-assisted systems";

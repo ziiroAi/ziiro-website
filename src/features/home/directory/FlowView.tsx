@@ -102,8 +102,6 @@ export default function FlowView({
     );
   }
 
-  const automated = pipeline.steps.filter((s) => s.automated).length;
-
   return (
     <div key={pipeline.id} ref={rootRef} data-directory-view="flow" className="min-w-0">
       <div
@@ -111,12 +109,6 @@ export default function FlowView({
         className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2"
       >
         <Caption>Workflow</Caption>
-        <p
-          className="font-mono text-[10px] uppercase tabular-nums"
-          style={{ letterSpacing: "0.18em", color: "var(--dir-faint)" }}
-        >
-          {pad(pipeline.steps.length)} steps · {pad(automated)} automated
-        </p>
       </div>
 
       <div
