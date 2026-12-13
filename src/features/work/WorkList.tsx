@@ -54,9 +54,9 @@ export default function WorkList() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-4 md:flex-col md:items-end md:gap-6">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-3 md:flex-col md:flex-nowrap md:items-end md:gap-6">
                 <span className="stage-tag">{c.stage}</span>
-                <span className="work-row__more inline-flex items-center gap-2 text-[13px] font-medium text-[var(--text-primary)]">
+                <span className="work-row__more inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-[13px] font-medium text-[var(--text-primary)]">
                   Read the case
                   <svg
                     aria-hidden="true"

@@ -178,16 +178,15 @@ export default function SystemDirectory() {
           meta={`${DIRECTORY_STATS.departments} departments`}
         />
 
-        {/* Every number here is counted off the pipeline data, not typed into
-            a sentence, so it cannot drift as systems are added. */}
+        {/* W43: no job, agent or "runs today" totals. The only figure is the
+            department count, counted off the pipeline data. */}
         <ScrollScene exitTo={1}>
           <p
             className="mt-8 max-w-[46ch] text-[17px] leading-relaxed md:text-[19px]"
             style={{ color: "var(--dir-dim)" }}
           >
-            <Figure>{DIRECTORY_STATS.jobs}</Figure> jobs of work, mapped across{" "}
-            <Figure>{DIRECTORY_STATS.agents}</Figure> agents in{" "}
-            <Figure>{DIRECTORY_STATS.departments}</Figure> departments.
+            <Figure>{DIRECTORY_STATS.departments}</Figure> departments, mapped
+            one by one. Each gets one clear job and a clean handoff.
           </p>
         </ScrollScene>
 
@@ -385,18 +384,9 @@ const pad = (n: number) => String(n).padStart(2, "0");
  * every one of these numbers on its own.
  */
 const SYSTEM_TOTALS = (() => {
-  const steps = PIPELINES.flatMap((p) => p.steps);
+  // W43: Steps, Automated, Agents and Capabilities were removed. They counted
+  // agents and jobs as working things, which the site does not claim.
   return [
-    { label: "Steps", value: steps.length },
-    { label: "Automated", value: steps.filter((s) => s.automated).length },
-    { label: "Agents", value: DIRECTORY_STATS.agents },
-    {
-      label: "Capabilities",
-      value: PIPELINES.reduce(
-        (n, p) => n + p.agents.reduce((m, a) => m + a.capabilities.length, 0),
-        0,
-      ),
-    },
     { label: "Integrations", value: new Set(PIPELINES.flatMap((p) => p.integrations)).size },
     { label: "Outputs", value: new Set(PIPELINES.flatMap((p) => p.outputs)).size },
   ];
@@ -418,8 +408,6 @@ const SYSTEM_TOTALS = (() => {
  * entire content of the column.
  */
 function DirectorySummary() {
-  const inBuild = DIRECTORY_STATS.departments - DIRECTORY_STATS.live;
-
   return (
     <div className="border-t pt-6" style={{ borderColor: "var(--dir-line)" }}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
@@ -429,47 +417,19 @@ function DirectorySummary() {
         >
           The whole system
         </h3>
-        {/* The "in build" half is printed ONLY when something is in build.
-            With every department running it would otherwise read
-            "07 ACTIVE · 00 IN BUILD", which states a cohort that does not
-            exist and contradicts the sentence below it. The conditional is
-            not cosmetic: it is what keeps this line true in both states, and
-            it restores itself the moment a department goes back to
-            "in-build" in pipelines.ts. */}
-        <p
-          className="font-mono text-[10px] uppercase tabular-nums"
-          style={{ letterSpacing: "0.18em", color: "var(--dir-faint)" }}
-        >
-          {pad(DIRECTORY_STATS.live)} active
-          {inBuild > 0 ? ` · ${pad(inBuild)} in build` : ""}
-        </p>
+        {/* W43: the "07 active · in build" line was removed. */}
       </div>
 
-      {/* The counts are interpolated rather than written out, for the same
-          reason every other figure in this section is: a number spelled into a
-          sentence is a number that goes stale silently. */}
+      {/* W43: the "All 7 departments run today" sentence was removed. */}
       <p
         className="mt-5 max-w-[46ch] text-[15px] leading-relaxed"
         style={{ color: "var(--dir-dim)" }}
       >
-        {inBuild > 0 ? (
-          <>
-            <Figure>{DIRECTORY_STATS.live}</Figure> of the{" "}
-            <Figure>{DIRECTORY_STATS.departments}</Figure> departments run
-            today, and <Figure>{inBuild}</Figure> are still in build.
-          </>
-        ) : (
-          <>
-            All <Figure>{DIRECTORY_STATS.departments}</Figure> departments run
-            today.
-          </>
-        )}{" "}
-        Each one is a workflow: agents carry the steps, and an agent's
-        capabilities are the outermost dots on the map, so the picture and
-        these totals describe the same structure.
+        Each department is a workflow: agents carry the steps, and an agent's
+        capabilities are the outermost dots on the map.
       </p>
 
-      <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3">
+      <dl className="mt-9 grid grid-cols-2 gap-x-8 gap-y-7">
         {SYSTEM_TOTALS.map((c) => (
           <div
             key={c.label}

@@ -63,7 +63,7 @@ export default function Approach() {
       <header className="clears-nav-page px-6 pb-16 md:px-10">
         <MotionReveal className="mx-auto max-w-7xl">
           <p className="text-[13px] font-medium text-[var(--text-secondary)]">
-            Technology partner for operations and revenue
+            Technology partner for operations, revenue and&nbsp;intelligence
           </p>
           <h1
             className="mt-6 max-w-4xl font-display font-semibold text-[var(--text-primary)]"
@@ -106,6 +106,13 @@ export default function Approach() {
         </MotionReveal>
       </section>
 
+      {/* One forest band (W43 direction B) holds the evidence: the example
+          workflow and the pattern across the work. The four steps above have
+          no bottom padding of their own, so the band keeps its distance with
+          a margin (3.5rem / 5rem) rather than meeting the step text. Inside,
+          the workflow's top padding and the pattern's bottom padding give the
+          band the same air above and below. */}
+      <div data-surface="forest" className="band-forest mt-14 md:mt-20">
       <section className="px-6 pt-20 md:px-10 md:pt-28">
         <div className="mx-auto max-w-7xl">
           <ExampleWorkflow />
@@ -132,6 +139,7 @@ export default function Approach() {
           </MotionReveal>
         </div>
       </section>
+      </div>
 
       {/* The departments map, moved here from the home page unchanged. */}
       <SystemDirectory />

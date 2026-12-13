@@ -20,7 +20,7 @@ export default function Work() {
         ]}
       />
 
-      <header className="clears-nav-page px-6 pb-14 md:px-10">
+      <header className="clears-nav-page px-6 pb-14 md:px-10 md:pb-24">
         <MotionReveal className="mx-auto max-w-7xl">
           <p className="text-[13px] font-medium text-[var(--text-secondary)]">
             Selected work · December 2026 catalog
@@ -43,7 +43,11 @@ export default function Work() {
         </MotionReveal>
       </header>
 
-      <section className="px-6 pb-8 md:px-10">
+      {/* The six rows and the design-work note on a forest band (W43
+          direction B), the same surface as on the home page, so the rows
+          always look the same. The header above has its own bottom padding;
+          the band takes equal air above and below its content. */}
+      <section data-surface="forest" className="band-forest px-6 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
           <WorkList />
         </div>

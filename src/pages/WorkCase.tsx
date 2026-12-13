@@ -131,7 +131,7 @@ export default function WorkCase() {
       />
 
       <article>
-        <header className="clears-nav-page px-6 pb-14 md:px-10">
+        <header className="clears-nav-page px-6 pb-14 md:px-10 md:pb-24">
           <MotionReveal className="mx-auto max-w-7xl">
             <Link
               to="/work"
@@ -182,7 +182,14 @@ export default function WorkCase() {
             walking it (features/work/SystemDiagram). Labelled by what it
             shows, built or designed, so a design never reads as shipped. */}
         {diagram && (
-          <section aria-labelledby="system-drawn" className="px-6 pb-16 md:px-10 md:pb-24">
+          // A forest band (W43 direction B): the diagram is the case's
+          // evidence. It followed the header with no top padding, so the band
+          // adds the same air above as below.
+          <section
+            aria-labelledby="system-drawn"
+            data-surface="forest"
+            className="band-forest px-6 py-16 md:px-10 md:py-24"
+          >
             <div className="mx-auto max-w-7xl rounded-[0.35rem] border border-[var(--border)] px-5 py-8 md:px-10 md:py-10">
               <div className="flex flex-wrap items-start justify-between gap-x-10 gap-y-5">
                 <div className="max-w-2xl">
@@ -191,7 +198,7 @@ export default function WorkCase() {
                   </p>
                   <h2
                     id="system-drawn"
-                    className="mt-3 font-display font-semibold text-[var(--text-primary)]"
+                    className="mt-3 font-display font-semibold text-balance text-[var(--text-primary)]"
                     style={{ fontSize: "clamp(1.5rem, 2.6vw, 2rem)", letterSpacing: "-0.02em", lineHeight: 1.12 }}
                   >
                     {diagram.title}
@@ -214,11 +221,16 @@ export default function WorkCase() {
 
         <div className="px-6 md:px-10">
           <div className="mx-auto max-w-7xl">
-            {study.sections.map((section) => (
+            {study.sections.map((section, i) => (
               <MotionReveal
                 as="section"
                 key={section.title}
-                className="grid gap-6 border-t border-[var(--border)] py-12 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-16 md:py-14"
+                // The first section's hairline would sit on the band's own
+                // edge, where it only thickens it, so it goes when a band is
+                // there.
+                className={`grid gap-6 ${
+                  i === 0 && diagram ? "" : "border-t border-[var(--border)]"
+                } py-12 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] lg:gap-16 md:py-14`}
               >
                 <h2
                   className="font-display font-semibold text-[var(--text-primary)]"
@@ -235,7 +247,8 @@ export default function WorkCase() {
             ))}
 
             <p className="border-t border-[var(--border)] pt-6 text-[13px] leading-relaxed text-[var(--text-muted)]">
-              {WORK_DISCLAIMER} Client names are withheld.
+              {WORK_DISCLAIMER}
+              {study.hasClient ? " Client names are withheld." : ""}
             </p>
 
             <Link

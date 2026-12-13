@@ -2,7 +2,6 @@ import { Fragment, useEffect, useRef } from "react";
 import { createTimeline } from "animejs";
 
 import { HEADLINE_LINE_GAP } from "@/shared/components/SplitHeadline";
-import { DIRECTORY_STATS } from "@/features/home/directory/pipelines";
 import HeroActions from "./HeroActions";
 import ScrollIndicator from "./ScrollIndicator";
 import HeroStage from "./stage/HeroStage";
@@ -68,9 +67,7 @@ function Separated({ text }: { text: string }) {
 }
 
 const STRIP_LEFT = `[ ${pad2(DEPARTMENTS.length)} departments ]`;
-const STRIP_RIGHT = `${pad2(DIRECTORY_STATS.jobs)} jobs of work · mapped across ${pad2(
-  DIRECTORY_STATS.agents,
-)} agents · ${pad2(DIRECTORY_STATS.live)} live`;
+const STRIP_RIGHT = "Audit · Map · System · Control";
 
 export default function Hero() {
   const rootRef = useRef<HTMLElement>(null);
@@ -182,7 +179,15 @@ export default function Hero() {
             className="cb-support mt-5 max-w-[46ch] text-[15px] leading-relaxed md:mt-6 md:text-[16px]"
             style={{ color: "var(--text-secondary)" }}
           >
-            {SUPPORT}
+            {/* "AI-powered" never breaks at its hyphen: the word is wrapped
+                here, so the copy stays plain text. A sentence without it
+                renders whole. */}
+            {SUPPORT.split("AI-powered").map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span className="whitespace-nowrap">AI-powered</span>}
+                {part}
+              </Fragment>
+            ))}
           </p>
 
           <div className="mt-7 md:mt-8">

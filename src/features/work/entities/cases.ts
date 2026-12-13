@@ -46,6 +46,12 @@ export interface CaseStudy {
   /** At-a-glance, from the catalog's summary table. */
   problem: string;
   system: string;
+  /**
+   * Whether the work was done for a client. False for the two system
+   * designs drawn from a problem seen across businesses (catalog: "Where this
+   * comes from"); the page says "Client names are withheld." only when true.
+   */
+  hasClient: boolean;
   sections: CaseSection[];
 }
 
@@ -64,6 +70,7 @@ export const CASES: CaseStudy[] = [
       "Drawings, submissions and bar lists moved through spreadsheets and email.",
     system:
       "One project platform: setup, production, delivery and a client portal.",
+    hasClient: true,
     sections: [
       {
         title: "The business",
@@ -207,6 +214,7 @@ export const CASES: CaseStudy[] = [
     problem:
       "The owner ran every site, payment and contractor from her own phone.",
     system: "The Business Brain: a private portal with two assistants.",
+    hasClient: true,
     sections: [
       {
         title: "The business",
@@ -337,6 +345,7 @@ export const CASES: CaseStudy[] = [
       "Every enquiry became a phone call, and the best clients came by chance.",
     system:
       "A lead engine in front of the practice and a delivery record behind it.",
+    hasClient: true,
     sections: [
       {
         title: "The business",
@@ -479,6 +488,7 @@ export const CASES: CaseStudy[] = [
     period: "System design · from the ad to the booked meeting",
     problem: "Hot leads went cold before anyone called them.",
     system: "An ad-to-meeting system across four departments.",
+    hasClient: false,
     sections: [
       {
         title: "The business",
@@ -487,6 +497,11 @@ export const CASES: CaseStudy[] = [
             kind: "p",
             text: "A marketing agency in Noida that runs Meta lead campaigns for local businesses: property brokers, clinics, coaching institutes. The team is small. The owner sells, manages the accounts and answers the clients.",
           },
+        ],
+      },
+      {
+        title: "Where this comes from",
+        blocks: [
           {
             kind: "p",
             text: "In the Gurugram audit, and in our calls and research with other agency owners, one problem kept coming up: leads are paid for and then not called in time. This is the system ziiro designed for that problem.",
@@ -607,6 +622,7 @@ export const CASES: CaseStudy[] = [
     problem: "What the company knew lived in chats and in people's heads.",
     system:
       "The Business Brain for a whole company: one record, with department agents working from it.",
+    hasClient: false,
     sections: [
       {
         title: "The business",
@@ -615,6 +631,11 @@ export const CASES: CaseStudy[] = [
             kind: "p",
             text: "A software company in Noida: a small team that sells, builds and supports its own product, working together mostly over chat and calls.",
           },
+        ],
+      },
+      {
+        title: "Where this comes from",
+        blocks: [
           {
             kind: "p",
             text: "The businesses in this catalog kept what they knew in chats and in people's heads. This is the system ziiro designed for that problem, described for a software company.",
@@ -739,6 +760,7 @@ export const CASES: CaseStudy[] = [
     problem:
       "Leads and new clients had no single owner, and work inside the team could not be seen.",
     system: "A four-department growth system, and a team operations prototype.",
+    hasClient: true,
     sections: [
       {
         title: "The business",

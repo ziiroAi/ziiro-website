@@ -2,7 +2,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { animate, cubicBezier, stagger } from "animejs";
 import { useReducedMotion } from "framer-motion";
 
-import type { Pipeline, PipelineStatus } from "./pipelines";
+import type { Pipeline } from "./pipelines";
 import { DIRECTORY_STATS, PIPELINES } from "./pipelines";
 import {
   CSS_EASE,
@@ -155,8 +155,7 @@ export function AllSystemsIndex({ onSelect }: { onSelect?: (id: string) => void 
           className="font-mono text-[10px] uppercase tabular-nums"
           style={{ letterSpacing: "0.18em", color: "var(--dir-faint)" }}
         >
-          {pad(DIRECTORY_STATS.departments)} systems · {pad(DIRECTORY_STATS.live)} active ·{" "}
-          {DIRECTORY_STATS.agents} agents
+          {pad(DIRECTORY_STATS.departments)} systems
         </p>
       </div>
 
@@ -206,10 +205,9 @@ export function AllSystemsIndex({ onSelect }: { onSelect?: (id: string) => void 
                 >
                   {system.name}
                 </span>
-                <StatusTag status={system.status} className="ml-auto shrink-0" />
               </span>
 
-              <span className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 pl-7">
+              <span className="mt-1.5 flex flex-wrap items-baseline gap-x-6 gap-y-1 pl-7">
                 {/* 13px at phone width. The tagline is the only thing that says
                     what a system actually does, so a reader reads it; the 10px
                     mono row beside it is a micro-label and stays as it is. */}
@@ -218,12 +216,6 @@ export function AllSystemsIndex({ onSelect }: { onSelect?: (id: string) => void 
                   style={{ color: "var(--dir-faint)" }}
                 >
                   {system.tagline}
-                </span>
-                <span
-                  className="font-mono text-[10px] uppercase tabular-nums"
-                  style={{ letterSpacing: "0.18em", color: "var(--dir-faint)" }}
-                >
-                  {pad(system.steps.length)} steps · {pad(system.agents.length)} agents
                 </span>
               </span>
             </button>
@@ -257,7 +249,6 @@ export function PipelineIdentity({
         >
           {pipeline.category}
         </span>
-        <StatusTag status={pipeline.status} />
       </p>
 
       <div data-map-reveal>
@@ -302,23 +293,16 @@ export function PipelineDetail({
   const rootRef = useArrival(pipeline ? pipeline.id : "none", !managed);
   if (!pipeline) return null;
 
-  // Every figure on this panel, counted. Nothing here is typed by hand, so a
-  // sixth step or a fourth agent in pipelines.ts changes the panel by itself.
+  // W43: Steps, Automated, Agents and Capabilities were removed (they counted
+  // agents and jobs as working things). What is left counts what the map draws.
   const counts = [
-    { label: "Steps", value: pipeline.steps.length },
-    { label: "Automated", value: pipeline.steps.filter((s) => s.automated).length },
-    { label: "Agents", value: pipeline.agents.length },
-    {
-      label: "Capabilities",
-      value: pipeline.agents.reduce((n, a) => n + a.capabilities.length, 0),
-    },
     { label: "Integrations", value: pipeline.integrations.length },
     { label: "Outputs", value: pipeline.outputs.length },
   ];
 
   return (
     <div key={pipeline.id} ref={rootRef}>
-      <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3">
+      <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-7">
         {counts.map((c) => (
           <div
             key={c.label}
@@ -404,9 +388,7 @@ export function PipelineDetail({
                 >
                   {agent.name}
                 </span>
-                {/* Not aria-hidden: unlike the "+" it replaced, this is data —
-                    how many named jobs the agent does, counted off its
-                    capabilities, which are also its nodes on the map. */}
+                {/* W43: the per-agent "05 jobs" count became "Open". */}
                 <span
                   className="ml-auto shrink-0 font-mono text-[10px] uppercase tabular-nums"
                   style={{
@@ -415,7 +397,7 @@ export function PipelineDetail({
                     transition: `color ${MS.micro}ms ${CSS_EASE.out}`,
                   }}
                 >
-                  {open ? "Close" : `${pad(agent.capabilities.length)} jobs`}
+                  {open ? "Close" : "Open"}
                 </span>
               </button>
 
@@ -570,34 +552,5 @@ export function Caption({ children }: { children: ReactNode }) {
     >
       {children}
     </p>
-  );
-}
-
-/** Live or not, in the one hue the field reserves for liveness. */
-export function StatusTag({
-  status,
-  className = "",
-}: {
-  status: PipelineStatus;
-  className?: string;
-}) {
-  const live = status === "active";
-
-  return (
-    <span
-      className={`flex items-center gap-2 font-mono text-[10px] uppercase ${className}`}
-      style={{ letterSpacing: "0.22em", color: "var(--dir-dim)" }}
-    >
-      <span
-        aria-hidden="true"
-        className={`block h-1.5 w-1.5 rounded-full ${live ? "directory-pulse" : ""}`}
-        style={
-          live
-            ? { background: "var(--dir-live)" }
-            : { border: "1px solid var(--dir-line-strong)" }
-        }
-      />
-      {live ? "Active" : "In build"}
-    </span>
   );
 }

@@ -82,7 +82,7 @@ export default function Approach() {
           meta="Strategy sessions · Workflow mapping"
           titleA="Start with the work."
           titleB="Find the right use for AI."
-          sub="Strategy sessions and workflow mapping shape tailored systems for improving sales and operations, based on how the business actually runs."
+          sub="We identify operational bottlenecks, connect disconnected business systems and implement intelligent solutions that improve efficiency, revenue generation and business&nbsp;growth."
         />
 
         <MotionReveal

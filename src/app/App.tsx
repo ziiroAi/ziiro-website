@@ -4,7 +4,7 @@ import { TooltipProvider } from "@/shared/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { ThemeProvider } from "next-themes";
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy as reactLazy, Suspense, useEffect, useRef, type ComponentType } from "react";
 import Navbar from "@/shared/components/Navbar";
 import Footer from "@/shared/components/Footer";
 import Preloader from "@/shared/components/Preloader";
@@ -24,7 +24,19 @@ import ScrollProgress from "@/shared/motion/ScrollProgress";
  * Splitting it costs `/` one extra request for its own chunk, which is
  * preloaded next to the entry rather than serialised behind it, and saves
  * every other route the whole homepage.
+ *
+ * `lazy` here is React's, plus `preload()`. main.tsx preloads the page for the
+ * URL before the first render, and once loaded the page resolves synchronously,
+ * so the first commit swaps the prerendered page for itself, never for the
+ * empty fallback (a one-frame light blink over a forest band).
  */
+function lazy<T extends ComponentType>(load: () => Promise<{ default: T }>) {
+  let mod: { default: T } | undefined;
+  const preload = () => load().then((m) => (mod = m));
+  const now = (m: { default: T }) => ({ then: (ok: (v: typeof m) => void) => ok(m) }) as unknown as Promise<typeof m>;
+  return Object.assign(reactLazy(() => (mod ? now(mod) : preload())), { preload });
+}
+
 const Index = lazy(() => import("@/pages/Index"));
 const Contact = lazy(() => import("@/pages/Contact"));
 const Privacy = lazy(() => import("@/pages/Privacy"));

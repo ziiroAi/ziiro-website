@@ -1029,31 +1029,10 @@ export const findAgent = (pipeline: Pipeline, agentId?: string) =>
   agentId ? pipeline.agents.find((a) => a.id === agentId) : undefined;
 
 /**
- * Everything the section header states, counted off the data rather than typed
- * into a string. A "job" is one discrete unit of work — a capability an agent
- * has, or a step a pipeline runs — which is the same thing every dot on the
- * outer rings of the map represents.
- *
- * The point of deriving these is that they cannot drift and cannot overstate:
- * add a pipeline and the header updates, mark one in-build and it drops out of
- * "runs today" on its own.
+ * The one total the section states: how many departments the map draws,
+ * counted off the data. W43 removed the job, agent and "runs today" totals:
+ * they counted agents and jobs as working things, which the site does not claim.
  */
 export const DIRECTORY_STATS = {
   departments: PIPELINES.length,
-  live: PIPELINES.filter((p) => p.status === "active").length,
-  agents: PIPELINES.reduce((n, p) => n + p.agents.length, 0),
-  jobs: PIPELINES.reduce(
-    (n, p) =>
-      n +
-      p.steps.length +
-      p.agents.reduce((m, a) => m + a.capabilities.length, 0),
-    0,
-  ),
-  liveJobs: PIPELINES.filter((p) => p.status === "active").reduce(
-    (n, p) =>
-      n +
-      p.steps.length +
-      p.agents.reduce((m, a) => m + a.capabilities.length, 0),
-    0,
-  ),
 };

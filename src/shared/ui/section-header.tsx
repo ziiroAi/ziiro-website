@@ -39,7 +39,9 @@ export default function SectionHeader({
       className="border-t border-[var(--border)] pt-6"
     >
       <MotionRevealItem className="mb-10 flex items-center justify-between gap-4">
-        <p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--text-secondary)]">
+        {/* `band-label`: on a forest band this one label takes the yellow-green
+            as ink (index.css, FOREST BANDS). On the light page it is unchanged. */}
+        <p className="band-label flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--text-secondary)]">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
           Sec. {index} / {label}
         </p>

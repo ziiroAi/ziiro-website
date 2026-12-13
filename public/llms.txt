@@ -1,8 +1,8 @@
 # Ziiro AI
 
-> Ziiro is a technology partner for operations and revenue. We study how
-> work moves, find where time and money leak, and build tailored AI-assisted
-> systems for sales and operations.
+> Ziiro is a technology partner for operations, revenue and intelligence. We
+> help businesses operate smarter, sell better and market more effectively
+> through practical AI-powered systems.
 
 Every piece of work follows the same four steps: audit how the business
 really works, map it department by department, design one system that gives
@@ -17,17 +17,17 @@ approve whatever matters.
   cannot drift from the site. Fetch this instead of crawling the pages individually.
 
 ## Start here
-- [Ziiro AI](https://ziiroai.com): Technology partner for operations and revenue: we study how work moves, find the leaks, and build tailored AI-assisted systems for operations, marketing and sales. The approach in three steps (audit the work, map departments and handoffs, design and build the system), an example enquiry follow-up workflow, six anonymous work examples, and the ask: talk through what could work better.
-- [Approach](https://ziiroai.com/approach): How Ziiro works end to end: audit, map, system, control; an example workflow; the pattern across the work (the leak is rarely where the owner first looks, a system is departments with one job each, people keep the decisions that matter); and the map of departments, agents and jobs.
+- [Ziiro AI](https://ziiroai.com): Technology partner for operations, revenue and intelligence: we help businesses operate smarter, sell better and market more effectively through practical AI-powered systems. A short version of the approach (audit the work, map departments and handoffs, design and build the system), an example enquiry follow-up workflow, six anonymous work examples, and the ask: talk through what could work better.
+- [Approach](https://ziiroai.com/approach): How Ziiro works end to end: audit, map, system, control; an example workflow; the pattern across the work (the leak is rarely where the owner first looks, a system is departments with one job each, people keep the decisions that matter); and the map of departments.
 - [Work examples](https://ziiroai.com/work): Six anonymous examples from the December 2026 catalog, each at its recorded stage (audit, system design, build or prototype). System designs and prototypes are described as design work, not as delivered results.
-- [Book a Call](https://ziiroai.com/book-a-call): The conversion page, and the only one that explains what happens IN the strategy session. A paid hourly session with a one hour minimum, booked through Calendly. Bring the work that consumes time, creates bottlenecks or feels unnecessarily manual, and leave with three things: priority opportunities where AI or automation may create the most leverage, rough ROI and effort sizing as an initial view of value against complexity, and one recommended next move. Contact is the separate quiet page for general inquiries, partnerships, press and questions before booking.
-- [Contact](https://ziiroai.com/contact): The quiet page for anything that is not a booking: a question, a partnership idea, or something you want us to look at. A message form with a reason field covering project inquiry, partnership, existing client, press and media, general question and other, plus the direct address, contact@ziiroai.com, and a usual reply inside 24 hours. Booking a session happens on Book a Call instead.
+- [Book a Call](https://ziiroai.com/book-a-call): The secondary option, for someone who would rather talk it through live, and the only page that explains what happens IN the strategy session. A paid hourly session with a one hour minimum, booked through Calendly. Bring the work that consumes time, creates bottlenecks or feels unnecessarily manual, and leave with three things: priority opportunities where AI or automation may create the most leverage, rough ROI and effort sizing as an initial view of value against complexity, and one recommended next move. Contact is the main enquiry page.
+- [Contact](https://ziiroai.com/contact): The main enquiry page: describe how a workflow runs today and what could work better, or send a question or a partnership idea. A message form with a reason field covering project inquiry, partnership, existing client, press and media, general question and other, plus the direct address, contact@ziiroai.com, and a usual reply inside 24 hours. To talk it through live, book a session on Book a Call.
 
 ## Watch
 - [How Ziiro works, in full](https://ziiroai.com/watch/how-ziiro-works): An eight-minute screen-share walkthrough of the whole business in the order you'd actually ask about it: what we do and what we deliberately don't, how an engagement runs start to finish, what you invest and how scope gets set, and where your data goes and who can see it.
 
 ## Work examples
-- [Rebar detailing, Chennai: one project platform](https://ziiroai.com/work/rebar-detailing-chennai): Audit and build. Drawings, submissions and bar lists moved through spreadsheets and email; one platform now carries setup, production with five recorded reviews, delivery and a client portal on one project record.
+- [Rebar detailing, Chennai: one project platform](https://ziiroai.com/work/rebar-detailing-chennai): Audit and build. Drawings, submissions and bar lists moved through spreadsheets and email; one platform built to carry setup, production with five recorded reviews, delivery and a client portal on one project record.
 - [Interior design studio, NCR: website and private Business Brain portal](https://ziiroai.com/work/interior-design-studio-ncr): Audit and build. The owner ran every site, payment and contractor from her own phone; a private portal for sites, payments, contractors, suppliers, client views and two assistants.
 - [Architecture practice, Chandigarh region: lead engine and delivery record](https://ziiroai.com/work/architecture-practice-chandigarh): Audit and system design. Every enquiry became a phone call and the best clients came by chance; a designed lead engine in front of the practice with a delivery record behind it.
 - [Marketing agency, Noida: four-department ad-to-meeting system](https://ziiroai.com/work/marketing-agency-noida): System design. Hot leads went cold before anyone called them; a designed pipeline across Marketing, Intelligence, Sales and Back Office.

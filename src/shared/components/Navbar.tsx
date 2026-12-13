@@ -181,6 +181,17 @@ const CTA_LIFT = 10;
  */
 const BACKDROP_SPAN = 120;
 
+/** Asks the scroll handler for one more measurement after a route change. */
+const NAV_REMEASURE = "ziiro:nav-remeasure";
+
+/** The pill and the bar's backing cross-fade when a forest band arrives under
+ *  the bar: the same 0.3s the site's universal colour transition uses. */
+const surfaceFade = {
+  transitionProperty: "background-color, border-color, color",
+  transitionDuration: "0.3s",
+  transitionTimingFunction: "ease",
+};
+
 /** Pointer feedback across the bar. 0.15s is the value the reference uses on
  *  nearly everything that reacts to a cursor, and it is the difference between
  *  chrome that feels attached to the pointer and chrome that lags it. */
@@ -197,6 +208,16 @@ export default function Navbar() {
   const [ctaProgress, setCtaProgress] = useState(0);
   // 0 at the top of the page, 1 once the blur behind the bar is fully in.
   const [backdropProgress, setBackdropProgress] = useState(0);
+  // True while a forest band (W43: `[data-surface="forest"].band-forest`) or
+  // the inset workflow panel (`.workflow-panel`) is under the vertical centre
+  // of the link row (the bar's middle on desktop; its second line on a
+  // phone). The <nav> then carries data-surface="forest" and the theme scope
+  // in index.css re-points its links, logo pill, call to action and backing.
+  // The
+  // panel counts too (W43 wave 2c): on the light home page the light bar's
+  // wash over it left the links at 2.1:1 (1.5:1 on a phone). On /approach the
+  // panel sits inside a band, so nothing changes there.
+  const [onForest, setOnForest] = useState(false);
   const [reduced, setReduced] = useState(false);
 
   // Three ways in, one open state. Hover covers pointers, focus-visible covers
@@ -207,6 +228,8 @@ export default function Navbar() {
   const revealed = hovered || focused || pinned;
 
   const navRef = useRef<HTMLElement>(null);
+  // The row of three links: the flip is tested on its vertical centre.
+  const linksRef = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLAnchorElement>(null);
   // Read once in an effect rather than per event: whether the device can hover
   // decides whether a tap on the logo reveals or navigates.
@@ -232,6 +255,32 @@ export default function Navbar() {
       setBackdropProgress(
         Math.min(Math.max(window.scrollY / BACKDROP_SPAN, 0), 1),
       );
+      // Same frame again. The bands are queried each time rather than cached,
+      // because a route change swaps them without a remount of this bar; there
+      // are at most two on a page, so the query is a handful of nodes.
+      const bar = navRef.current?.getBoundingClientRect();
+      if (bar) {
+        // The line is the link row's vertical centre, not the bar's (W43 2c
+        // R7). On desktop the row is centred in the bar, so both are 42px.
+        // On a phone the row is the bar's second line (64-108px) and sits
+        // wholly below the bar's middle (58px), so a band covered the links
+        // for ~45px of scroll under a light bar before it flipped.
+        const row = linksRef.current?.getBoundingClientRect();
+        const line = row && row.height > 0
+          ? row.top + row.height / 2
+          : bar.top + bar.height / 2;
+        let over = false;
+        for (const band of document.querySelectorAll<HTMLElement>(
+          '[data-surface="forest"].band-forest, .workflow-panel',
+        )) {
+          const r = band.getBoundingClientRect();
+          if (r.top <= line && r.bottom > line) {
+            over = true;
+            break;
+          }
+        }
+        setOnForest(over);
+      }
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(measure);
@@ -240,13 +289,24 @@ export default function Navbar() {
     measure();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // A new route mounts its bands without a scroll event (and a lazy page a
+    // moment later), so look again once the page has had a chance to land.
+    window.addEventListener(NAV_REMEASURE, onScroll);
     return () => {
       motion.removeEventListener("change", syncMotion);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener(NAV_REMEASURE, onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
+
+  useEffect(() => {
+    const ping = () => window.dispatchEvent(new Event(NAV_REMEASURE));
+    ping();
+    const late = window.setTimeout(ping, 400);
+    return () => window.clearTimeout(late);
+  }, [pathname]);
 
   // A pill left open by a tap closes on anything that happens outside it, or on
   // Escape. Pointer and keyboard reveals put themselves away on their own.
@@ -331,7 +391,11 @@ export default function Navbar() {
   });
 
   return (
-    <nav ref={navRef} className="fixed left-0 right-0 top-0 z-50 py-5">
+    <nav
+      ref={navRef}
+      data-surface={onForest ? "forest" : undefined}
+      className="fixed left-0 right-0 top-0 z-50 py-5"
+    >
       {/* The progressive blur, and the only thing in this bar that is not a
           control. It is first so it paints behind everything below it, and
           aria-hidden because it is a surface, not content.
@@ -398,6 +462,8 @@ export default function Navbar() {
             paddingRight: PILL_INSET,
             border: "1px solid var(--border)",
             background: "var(--background)",
+            // Cross-fades with the bar when a band arrives under it.
+            ...surfaceFade,
           }}
         >
           <span
@@ -474,7 +540,7 @@ export default function Navbar() {
             occupied height is the 20px of ink it always was. `leading-5` is
             the last half-pixel: 13px text rides a 19.5px line by default,
             which lands the padded box on 43.5 and just under the target. */}
-        <div className="order-3 mt-3 flex w-full items-center justify-center gap-6 sm:absolute sm:left-1/2 sm:top-1/2 sm:mt-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2 sm:gap-7 xl:gap-9">
+        <div ref={linksRef} className="order-3 mt-3 flex w-full items-center justify-center gap-6 sm:absolute sm:left-1/2 sm:top-1/2 sm:mt-0 sm:w-auto sm:-translate-x-1/2 sm:-translate-y-1/2 sm:gap-7 xl:gap-9">
           {LINKS.map((link) => (
             <Link
               key={link.to}
@@ -543,7 +609,13 @@ export default function Navbar() {
             // the work, so the pill keeps its proportions and simply stops
             // being too short to hit. Same idiom the rest of the site uses.
             className="flex min-h-[44px] items-center rounded-full bg-[var(--text-primary)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--background)] hover:opacity-90"
-            style={micro("opacity")}
+            // Opacity for the hover; colour and ground for the cross-fade
+            // over a forest band, on the bar's 0.3s.
+            style={{
+              transitionProperty: "opacity, color, background-color",
+              transitionDuration: `${DURATION.micro}s, 0.3s, 0.3s`,
+              transitionTimingFunction: CSS_EASE.out,
+            }}
           >
             Book a Call
           </Link>
