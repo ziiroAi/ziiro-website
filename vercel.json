@@ -59,6 +59,11 @@
       "source": "/products",
       "destination": "/work",
       "permanent": true
+    },
+    {
+      "source": "/work/rebar-detailing-chennai",
+      "destination": "/work/rebar-detailing-united-states",
+      "permanent": true
     }
   ],
   "headers": [

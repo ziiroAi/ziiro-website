@@ -39,7 +39,7 @@ export const routes = [
   // One case study per URL. The slugs are CASES in
   // src/features/work/entities/cases.ts; keep the two lists in step.
   ...[
-    "rebar-detailing-chennai",
+    "rebar-detailing-united-states",
     "interior-design-studio-ncr",
     "architecture-practice-chandigarh",
     "marketing-agency-noida",

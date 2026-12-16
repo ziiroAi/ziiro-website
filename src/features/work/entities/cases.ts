@@ -57,14 +57,14 @@ export interface CaseStudy {
 
 export const CASES: CaseStudy[] = [
   {
-    slug: "rebar-detailing-chennai",
+    slug: "rebar-detailing-united-states",
     sector: "Rebar detailing",
-    place: "Chennai",
+    place: "United States",
     stage: "Audit and build",
     title: "One project platform",
     summary:
       "Carries setup, production with five recorded reviews, delivery and a client portal on one project record.",
-    heading: "A rebar detailing company in Chennai",
+    heading: "A rebar detailing company in the United States",
     period: "Audit and build · July to December 2026",
     problem:
       "Drawings, submissions and bar lists moved through spreadsheets and email.",
@@ -77,7 +77,7 @@ export const CASES: CaseStudy[] = [
         blocks: [
           {
             kind: "p",
-            text: "A structural engineering services company in Chennai with more than eighty engineers across three cities. It does outsourced rebar detailing, bar lists and project management for concrete contractors and steel fabricators in the United States and Canada. Dozens of projects run in parallel, each with its own client, team and deadlines.",
+            text: "A structural engineering services company in the United States, with more than eighty engineers across three cities in India. It does outsourced rebar detailing, bar lists and project management for concrete contractors and steel fabricators in the United States and Canada. Dozens of projects run in parallel, each with its own client, team and deadlines.",
           },
         ],
       },

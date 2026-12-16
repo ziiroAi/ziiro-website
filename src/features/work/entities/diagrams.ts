@@ -66,7 +66,7 @@ export interface Diagram {
 }
 
 export const DIAGRAMS: Record<string, Diagram> = {
-  "rebar-detailing-chennai": {
+  "rebar-detailing-united-states": {
     mode: "Built",
     title: "One project record, from binder to bar list",
     caption:
